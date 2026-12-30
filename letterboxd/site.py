@@ -54,14 +54,32 @@ def _save_posters_cache(cache: dict) -> None:
     tmp.replace(POSTER_CACHE_PATH)
 
 
-def fetch_posters(titles: list[str]) -> dict:
-    """Map of title -> TMDB poster_path (or None). Best-effort + cached."""
+def _result_year(res: dict) -> int | None:
+    """Release year of a TMDB search result, or None if unparseable."""
+    rd = res.get("release_date") or ""
+    return int(rd[:4]) if rd[:4].isdigit() else None
+
+
+def fetch_posters(items: list[tuple[str, int | None]]) -> dict:
+    """Map of title -> TMDB poster_path (or None). Best-effort + cached.
+
+    Each item is (title, year): the film's release year from the diary.
+    Among the TMDB search results the one whose release year matches is
+    preferred, so a remake/sequel never shadows the film actually
+    watched (e.g. Ghost in the Shell 1995 must not resolve to the 2017
+    live-action film). Cache keys are "title|year"; legacy title-only
+    entries are dropped so they re-fetch under the new scheme.
+    """
     cache = _load_posters_cache()
-    missing = [t for t in titles if t not in cache]
+    kept = {k: v for k, v in cache.items() if "|" in k}
+    dirty = len(kept) != len(cache)  # legacy keys purged
+    cache = kept
+    missing = [(t, y) for t, y in items if f"{t}|{y}" not in cache]
     key = _tmdb_key()
-    for t in missing:
+    for t, year in missing:
+        ck = f"{t}|{year}"
         if not key:
-            cache[t] = None
+            cache[ck] = None
             continue
         url = ("https://api.themoviedb.org/3/search/movie"
                f"?api_key={key}&query={urllib.parse.quote(t)}"
@@ -70,17 +88,24 @@ def fetch_posters(titles: list[str]) -> dict:
         try:
             with urllib.request.urlopen(url, timeout=20) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-            for res in data.get("results") or []:
-                if res.get("poster_path"):
-                    poster = res["poster_path"]
-                    break
+            results = [r for r in (data.get("results") or [])
+                       if r.get("poster_path")]
+            if year is not None:
+                match = next((r for r in results
+                              if _result_year(r) == year), None)
+                if match is not None:
+                    poster = match["poster_path"]
+            if poster is None and results:
+                # No exact-year match: keep the old behaviour (top
+                # result) rather than showing nothing.
+                poster = results[0]["poster_path"]
         except Exception:
             pass
-        cache[t] = poster
+        cache[ck] = poster
         time.sleep(0.25)
-    if missing:
+    if missing or dirty:
         _save_posters_cache(cache)
-    return cache
+    return {t: cache[f"{t}|{y}"] for t, y in items}
 
 
 def escape(s):  # already-unicode-safe short alias
@@ -180,17 +205,22 @@ def tags_html(diary: list[dict], top: int = 12) -> str:
 
 def favorites_html(diary: list[dict]) -> str:
     """Films watched at least 3 times, shown with their movie poster."""
-    grouped: dict[str, list[str]] = {}
+    grouped: dict[str, list[dict]] = {}
     for e in diary:
-        grouped.setdefault(e["title"], []).append(e["when"])
-    items = [(t, dates) for t, dates in grouped.items() if len(dates) >= 3]
+        grouped.setdefault(e["title"], []).append(e)
+    items = [(t, es) for t, es in grouped.items() if len(es) >= 3]
     if not items:
         return "<p>No films watched 3+ times yet.</p>"
-    items.sort(key=lambda kv: max(kv[1]), reverse=True)
-    posters = fetch_posters([t for t, _ in items])
+    items.sort(key=lambda kv: max(e["when"] for e in kv[1]), reverse=True)
+    # Representative year = film year of the most recent viewing, so the
+    # poster matches the film actually watched (Ghost in the Shell 1995,
+    # not the 2017 remake).
+    reps = [(t, max(es, key=lambda e: e["when"]).get("year"), es)
+            for t, es in items]
+    posters = fetch_posters([(t, y) for t, y, _ in reps])
     cards = []
-    for title, dates in items:
-        n = len(dates)
+    for title, year, es in reps:
+        n = len(es)
         poster = posters.get(title)
         if poster:
             art = (f"<img src='{TMDB_IMAGE}{poster}' "
@@ -199,8 +229,8 @@ def favorites_html(diary: list[dict]) -> str:
             art = (f"<span class='fplaceholder' "
                    f"aria-hidden='true'>{escape(title[:1])}</span>")
         when = ", ".join(
-            date.fromisoformat(d).strftime("%d %b %Y")
-            for d in sorted(dates))
+            date.fromisoformat(e["when"]).strftime("%d %b %Y")
+            for e in sorted(es, key=lambda e: e["when"]))
         cards.append(
             f"<div class='fcard'><div class='fposter'>{art}</div>"
             f"<div class='fname'>{escape(title)} "
