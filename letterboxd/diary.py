@@ -190,15 +190,26 @@ def load_diary_json(path: Path) -> list[dict]:
 
 
 def merge_diary(merged: list[dict], new_entries: list[Entry]):
-    """Append export entries that aren't already represented in diary.json."""
-    merged_keys = {(e.get("when"), e.get("title")) for e in merged}
+    """Append export entries that aren't already represented in diary.json.
+
+    A film watched twice on the same day produces two rows sharing the same
+    (date, title) key; both are real viewings and both must be kept. The
+    duplicate check therefore consumes a multiset (Counter) -- one slot per
+    matching row, mirroring fetch_new_entries / committed_state -- rather
+    than a set that would silently collapse the two into one.
+    """
+    merged_counts: Counter = Counter()
+    for e in merged:
+        merged_counts[(e.get("when"), e.get("title"))] += 1
     for e in new_entries:
         row = asdict(e)
         row["when"] = e.when.isoformat()
         key = (row["when"], row["title"])
-        if key not in merged_keys:
-            merged.append(row)
-            merged_keys.add(key)
+        if merged_counts.get(key, 0) > 0:
+            # An entry already in diary.json accounts for this one.
+            merged_counts[key] -= 1
+            continue
+        merged.append(row)
     return merged
 
 
