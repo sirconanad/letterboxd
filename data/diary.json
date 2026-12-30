@@ -1253,6 +1253,17 @@
     "year": 2012
   },
   {
+    "when": "2025-01-13",
+    "title": "Total Recall",
+    "rating": null,
+    "rewatch": false,
+    "liked": false,
+    "tags": [
+      "jellyfin"
+    ],
+    "year": 1990
+  },
+  {
     "when": "2025-01-14",
     "title": "Beer! The Best Film Ever Brewed",
     "rating": null,
@@ -8258,6 +8269,20 @@
       "filmpalast am zkm",
       "shush me prue",
       "prue akira slide"
+    ],
+    "year": 2026
+  },
+  {
+    "when": "2026-11-20",
+    "title": "Wildwood",
+    "rating": 2.5,
+    "rewatch": true,
+    "liked": true,
+    "tags": [
+      "cinema26",
+      "original sound",
+      "german subtitles",
+      "universum city"
     ],
     "year": 2026
   },
