@@ -6,3 +6,4 @@ __pycache__/
 *.pyc
 poster-cache.json
 data/sneak/sneak-cache.json
+.site-publish/

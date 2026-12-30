@@ -33,6 +33,7 @@ Default directories (per the `data/` layout):
 ./venv/bin/python -m letterboxd diary
 ./venv/bin/python -m letterboxd sneak
 ./venv/bin/python -m letterboxd site
+./venv/bin/python -m letterboxd site --publish
 ./venv/bin/python -m letterboxd tags
 ./venv/bin/python -m letterboxd graphs
 ```
@@ -40,6 +41,13 @@ Default directories (per the `data/` layout):
 The `diary` command authors commits with the repo's configured git
 identity (`git config user.name` / `user.email`), falling back to a
 built-in default if none is set.
+
+`site --publish` regenerates the page and then publishes it to the
+`sirconanad.github.io` GitHub Pages repo: it keeps a clone in
+`.site-publish/` (gitignored), syncs it with the remote, replaces
+`index.html`, and commits + pushes as `sirconanad <sirconanad@cock.li>`
+using the repo's `.ssh/github-deepseek` key. Re-running is idempotent —
+an unchanged page is not pushed twice.
 
 `python -m letterboxd help` lists commands; every subcommand takes `--help`.
 

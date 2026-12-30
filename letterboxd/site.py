@@ -7,6 +7,7 @@ contribution graph SVG) suitable for GitHub Pages.
 
     python -m letterboxd site                       # write site/index.html
     python -m letterboxd site -o out.html --diary diary.json --sneaks sneak-gap.csv
+    python -m letterboxd site --publish             # ...and publish to GitHub Pages
 """
 
 import argparse
@@ -14,6 +15,7 @@ import csv
 import html
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -452,6 +454,67 @@ PAGE = """<!doctype html>
 """
 
 
+PUBLISH_REMOTE = "git@github.com:sirconanad/sirconanad.github.io.git"
+PUBLISH_BRANCH = "mistress"
+PUBLISH_DIR = Path(".site-publish")
+PUBLISH_IDENTITY = ("sirconanad", "sirconanad@cock.li")
+
+
+def _git(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
+    return subprocess.run(("git", "-C", str(cwd), *args),
+                          capture_output=True, text=True)
+
+
+def publish(out: Path) -> int:
+    """Commit and push the generated page to the GitHub Pages repo.
+
+    Keeps a clone of ``sirconanad.github.io`` in ``.site-publish/`` (inside
+    the repo, gitignored), syncs it with the remote, replaces ``index.html``
+    with the freshly generated page, and pushes as the pseudonym identity
+    using the repo's SSH key.
+    """
+    root = Path(__file__).resolve().parents[1]
+    clone = root / PUBLISH_DIR
+    key = root / ".ssh" / "github-deepseek"
+
+    if not (clone / ".git").exists():
+        print(f"cloning {PUBLISH_REMOTE} into {clone} ...")
+        clone.parent.mkdir(parents=True, exist_ok=True)
+        r = _git(["clone", "--branch", PUBLISH_BRANCH,
+                  PUBLISH_REMOTE, str(clone)], root)
+        if r.returncode:
+            print(f"error: clone failed:\n{r.stderr.strip()}", file=sys.stderr)
+            return 1
+        # Pin the pseudonym identity and the repo's SSH key for this clone,
+        # so no commit can ever pick up the global (real-name) identity.
+        _git(["config", "core.sshCommand",
+              f"ssh -i {key} -o IdentitiesOnly=yes"], clone)
+        _git(["config", "user.name", PUBLISH_IDENTITY[0]], clone)
+        _git(["config", "user.email", PUBLISH_IDENTITY[1]], clone)
+
+    r = _git(["fetch", "origin", PUBLISH_BRANCH], clone)
+    if r.returncode:
+        print(f"error: fetch failed:\n{r.stderr.strip()}", file=sys.stderr)
+        return 1
+    _git(["reset", "--hard", f"origin/{PUBLISH_BRANCH}"], clone)
+
+    (clone / "index.html").write_bytes(out.read_bytes())
+    _git(["add", "-A"], clone)
+    if _git(["diff", "--cached", "--quiet"], clone).returncode == 0:
+        print("page unchanged; nothing to publish")
+        return 0
+    r = _git(["commit", "-m", "Update highlights page"], clone)
+    if r.returncode:
+        print(f"error: commit failed:\n{r.stderr.strip()}", file=sys.stderr)
+        return 1
+    r = _git(["push", "origin", PUBLISH_BRANCH], clone)
+    if r.returncode:
+        print(f"error: push failed:\n{r.stderr.strip()}", file=sys.stderr)
+        return 1
+    print(f"published to {PUBLISH_REMOTE} ({PUBLISH_BRANCH})")
+    return 0
+
+
 def main(args: list[str]) -> int:
     import os
     ap = argparse.ArgumentParser(
@@ -461,6 +524,9 @@ def main(args: list[str]) -> int:
     ap.add_argument("-o", "--out", default="data/site/index.html")
     ap.add_argument("--diary", default="data/diary.json")
     ap.add_argument("--sneaks", default="data/sneak/sneak-gap.csv")
+    ap.add_argument("--publish", action="store_true",
+                    help="after writing, commit & push the page to the "
+                         "sirconanad.github.io GitHub Pages repo")
     ns = ap.parse_args(args)
 
     diary = load_diary(Path(ns.diary))
@@ -485,4 +551,6 @@ def main(args: list[str]) -> int:
         sneak_rows=sneak_rows_html(sneaks),
     ), encoding="utf-8")
     print(f"wrote {out}")
+    if ns.publish:
+        return publish(out)
     return 0
