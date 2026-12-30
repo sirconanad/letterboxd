@@ -13,8 +13,8 @@ Builds the Letterboxd diary history from a fresh data export:
   author and committer dates set to noon (local time) on the day the film
   was watched, so GitHub's contribution graph shows it on that day.
 
-Requires a git repo. Commits are authored as
-``sirconanad <sirconanad@cock.li>``.
+Requires a git repo. The commit author is taken from the repo's git config
+(``user.name`` / ``user.email``), falling back to a built-in default.
 
     python -m letterboxd diary                 # auto-detect the export
     python -m letterboxd diary --export PATH --no-commit
@@ -36,6 +36,19 @@ from .common import Entry, export_entries, find_export, safe_filename
 AUTHOR_NAME = "sirconanad"
 AUTHOR_EMAIL = "sirconanad@cock.li"
 COMMIT_HOUR = 12     # noon local, keeps US/Pacific day aligned
+
+
+def git_config_value(key: str) -> str:
+    proc = subprocess.run(["git", "config", "--get", key],
+                          capture_output=True, text=True)
+    return proc.stdout.strip() if proc.returncode == 0 else ""
+
+
+def git_identity() -> dict[str, str]:
+    name = git_config_value("user.name") or AUTHOR_NAME
+    email = git_config_value("user.email") or AUTHOR_EMAIL
+    return {"GIT_AUTHOR_NAME": name, "GIT_AUTHOR_EMAIL": email,
+            "GIT_COMMITTER_NAME": name, "GIT_COMMITTER_EMAIL": email}
 
 
 def key_of(e: Entry) -> tuple[str, str]:
@@ -112,11 +125,6 @@ def git(*args: str) -> str:
     ).stdout.strip()
 
 
-def git_identity() -> dict[str, str]:
-    return {"GIT_AUTHOR_NAME": AUTHOR_NAME, "GIT_AUTHOR_EMAIL": AUTHOR_EMAIL,
-            "GIT_COMMITTER_NAME": AUTHOR_NAME, "GIT_COMMITTER_EMAIL": AUTHOR_EMAIL}
-
-
 def author_env(identity: dict[str, str], when: date) -> dict[str, str]:
     local = datetime.combine(when, dtime(COMMIT_HOUR)).astimezone()
     stamp = local.strftime("%Y-%m-%d %H:%M:%S %z")
@@ -146,7 +154,8 @@ def committed_state() -> tuple[Counter, dict[str, int]]:
     two file names that must both be counted.
     """
     proc = subprocess.run(
-        ["git", "ls-tree", "-r", "--name-only", "-z", "HEAD", "--", "films/"],
+        ["git", "ls-tree", "-r", "--name-only", "-z", "HEAD", "--",
+         "data/films/"],
         capture_output=True)
     if proc.returncode != 0:  # no HEAD yet -> nothing committed
         return Counter(), {}
@@ -156,8 +165,8 @@ def committed_state() -> tuple[Counter, dict[str, int]]:
         if not name:
             continue
         line = name.decode("utf-8", "replace")
-        if line.startswith("films/"):
-            line = line[len("films/"):]
+        if line.startswith("data/films/"):
+            line = line[len("data/films/"):]
         if not line.endswith(".md"):
             continue
         m = re.match(r"^(\d{4}-\d{2}-\d{2}) - (.+)\.md$", line)
@@ -213,14 +222,15 @@ def main(argv: list[str]) -> int:
 
     identity = git_identity() if not args.no_commit else {}
     repo = Path.cwd()
-    films_dir = repo / "films"
-    films_dir.mkdir(exist_ok=True)
+    data_dir = repo / "data"
+    films_dir = data_dir / "films"
+    films_dir.mkdir(parents=True, exist_ok=True)
 
     export = Path(args.export) if args.export else find_export()
     if export is None or not export.exists():
         print("error: no Letterboxd data export found; download a fresh "
               "export from https://letterboxd.com/settings/data/ and place "
-              "the zip next to the repo, or pass --export PATH",
+              "the zip in ./data/exports (or pass --export PATH)",
               file=sys.stderr)
         return 1
 
@@ -242,9 +252,9 @@ def main(argv: list[str]) -> int:
           f"{new_entries[0].when} .. {new_entries[-1].when}", file=sys.stderr)
 
     # Merge into diary.json (kept as a complete chronological record).
-    merged = load_diary_json(repo / "diary.json")
+    merged = load_diary_json(data_dir / "diary.json")
     merged = merge_diary(merged, new_entries)
-    (repo / "diary.json").write_text(
+    (data_dir / "diary.json").write_text(
         json.dumps(merged, indent=2, default=str) + "\n", encoding="utf-8")
 
     film_paths = write_new_entries(new_entries, films_dir, base_counts)
@@ -258,8 +268,10 @@ def main(argv: list[str]) -> int:
         ["git", "rev-parse", "--verify", "--quiet", "HEAD"],
         capture_output=True).returncode == 0)
     if not has_head:
-        commit_files(identity, date.today(), "Import Letterboxd diary", [
-            repo / "README.md", repo / "build.py", repo / "diary.json"])
+        root_files = [f for f in (repo / "README.md",
+                                  data_dir / "diary.json") if f.exists()]
+        commit_files(identity, date.today(), "Import Letterboxd diary",
+                     root_files)
 
     for e, path in zip(new_entries, film_paths):
         commit_files(identity, e.when, e.title, [path])

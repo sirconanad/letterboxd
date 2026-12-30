@@ -6,13 +6,24 @@ data export, records the watch date, then looks up the German theatrical
 release date (Kinostart) on The Movie Database (TMDB) and prints the gap:
 how many days before the German premiere the film was screened.
 
-Results are cached in ``sneak-cache.json`` so re-runs (and crash recovery)
-cost no further API calls. The TMDB key is read from ``.env``
-(``TMDB_API_KEY=...``), the environment, or ``--api-key``.
+Results are cached in ``data/sneak/sneak-cache.json`` so re-runs (and crash
+recovery) cost no further API calls; only successful lookups are cached, so
+wrong or stale matches are retried automatically.
 
-    python -m letterboxd sneak
-    python -m letterboxd sneak --no-lookup        # just list the sneak films
-    python -m letterboxd sneak --csv sneak-gap.csv --markdown sneak-gap.md
+When no German theatrical release is found for a film and the command runs
+interactively, you are asked for the release date (``YYYY-MM-DD`` or
+``DD.MM.YYYY``) or a TMDB movie ID -- useful when TMDB has no DE entry yet
+or the Letterboxd title differs from the TMDB title (e.g. a film logged
+under its US release title). The answer is cached like any other lookup.
+
+The TMDB key is read from ``.env`` (``TMDB_API_KEY=...``), the environment,
+or ``--api-key``. It is never stored in this file.
+
+Examples:
+    python -m letterboxd sneak                     # auto-detect newest export
+    python -m letterboxd sneak --export ../letterboxd-....zip
+    python -m letterboxd sneak --no-lookup         # just list the sneak films
+    python -m letterboxd sneak --csv out.csv --markdown out.md
 """
 
 import argparse
@@ -20,6 +31,7 @@ import csv
 import os
 import sys
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -64,6 +76,13 @@ def parse_rating(value: str) -> float | None:
 def liked_set(like_rows: list[dict]) -> set[tuple[str, str]]:
     """Set of (name.lower(), year) liked films, from the export's likes CSV."""
     return {(name.lower(), year) for name, year in liked_keys(like_rows)}
+
+
+def _norm_title(title: str) -> str:
+    """Lowercase, accent- and punctuation-free title for comparison."""
+    decomposed = unicodedata.normalize("NFD", (title or "").lower())
+    bare = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return "".join(c for c in bare if c.isalnum() or c.isspace())
 
 
 def collect_sneaks(rows: list[dict],
@@ -111,11 +130,21 @@ class TMDB:
             params["year"] = year
         data = self._get("/search/movie", params)
         results = data.get("results") or []
-        # Prefer the hit whose release year matches, otherwise first hit.
+        if not results:
+            return None
+        # TMDB ranks by relevance; prefer an exact title match over a
+        # year-matched fuzzy hit. The diary year often differs from the
+        # TMDB release year (festival premieres, regional titles), so
+        # matching on year alone picks the wrong movie ("Mr. K" matched
+        # "Mr. Kadavul", "Guru" matched "Love Guru").
+        want = _norm_title(title)
+        for res in results:
+            if _norm_title(res.get("title")) == want:
+                return res
         for res in results:
             if (res.get("release_date") or "")[:4] == year:
                 return res
-        return results[0] if results else None
+        return results[0]
 
     def de_release(self, movie_id: int):
         """Return (release_date_iso, note) for the DE theatrical release."""
@@ -138,35 +167,85 @@ class TMDB:
 # ------------------------------------------------------------ cache + lookup
 
 
+def prompt_release(s: "Sneak", tmdb: "TMDB"):
+    """Ask the user for a missing German release date or TMDB movie ID.
+
+    Returns ``(iso_date, tmdb_id_or_None, film_title, note)`` or ``None``
+    if the user skipped. Only called when stdin is a terminal.
+    """
+    if not sys.stdin.isatty():
+        return None
+    while True:
+        ans = input(f'No German release for "{s.title}" ({s.year}). '
+                    f'Enter date (YYYY-MM-DD or DD.MM.YYYY) or a TMDB '
+                    f'movie ID, or press Enter to skip: ').strip()
+        if not ans:
+            return None
+        if ans.isdigit():
+            try:
+                movie = tmdb._get(f"/movie/{int(ans)}", {})
+                iso, note = tmdb.de_release(int(ans))
+            except Exception:
+                iso, note, movie = None, "", {}
+            if iso:
+                return iso, int(ans), movie.get("title") or "", note
+            print("    that ID has no DE theatrical release either")
+            continue
+        for fmt in ("%Y-%m-%d", "%d.%m.%Y"):
+            try:
+                iso = date.strptime(ans, fmt).isoformat()
+                break
+            except ValueError:
+                continue
+        else:
+            print("    please enter YYYY-MM-DD, DD.MM.YYYY, a numeric "
+                  "TMDB ID, or just press Enter")
+            continue
+        return iso, None, "", "user-provided"
+
+
 def fill_kinostarts(sneaks: list[Sneak], tmdb: TMDB, cache: dict,
                     cache_path: Path):
-    """Look up German premieres, reusing/populating the cache. Mutates sneaks."""
+    """Look up German premieres, reusing/populating the cache. Mutates sneaks.
+
+    Only successful lookups are cached; misses are retried on the next run
+    (and prompt the user again when run interactively), so wrong or stale
+    matches self-heal once TMDB or the user provides the data.
+    """
     for i, s in enumerate(sneaks, 1):
         key = f"{s.year}|{s.title}"
-        if key in cache:
-            hit = cache[key]
+        hit = cache.get(key)
+        if hit and hit.get("kinostart"):
             s.tmdb_id = hit.get("id")
-            s.kinostart = (date.fromisoformat(hit["kinostart"])
-                           if hit.get("kinostart") else None)
+            s.kinostart = date.fromisoformat(hit["kinostart"])
             print(f"[{i}/{len(sneaks)}] (cached) {s.title} "
-                  f"({s.year}) -> {hit.get('kinostart') or 'none'}")
+                  f"({s.year}) -> {hit['kinostart']}")
             continue
         print(f"[{i}/{len(sneaks)}] {s.title} ({s.year})", flush=True)
         res = tmdb.search(s.title, s.year)
         if res is None:
-            cache[key] = {"id": None, "kinostart": None}
             print("    no TMDB match")
         else:
             s.tmdb_id = res["id"]
             iso, note = tmdb.de_release(res["id"])
             if iso:
                 s.kinostart = date.fromisoformat(iso)
-            cache[key] = {"id": res["id"], "kinostart": iso,
-                          "film": res.get("title"),
-                          "note": note}
-            print(f"    id={res['id']} kinostart={iso} "
-                  f"(note: {note})")
+                cache[key] = {"id": res["id"], "kinostart": iso,
+                              "film": res.get("title"),
+                              "note": note}
+                print(f"    id={res['id']} kinostart={iso} "
+                      f"(note: {note})")
         time.sleep(tmdb.sleep)
+        if s.kinostart is None:
+            got = prompt_release(s, tmdb)
+            if got:
+                iso, mid, film, note = got
+                s.kinostart = date.fromisoformat(iso)
+                if s.tmdb_id is None:
+                    s.tmdb_id = mid
+                cache[key] = {"id": s.tmdb_id, "kinostart": iso,
+                              "film": film or s.title, "note": note}
+                print(f"    user-provided: kinostart={iso}")
         if i % 10 == 0:
             save_cache(cache_path, cache)
     save_cache(cache_path, cache)
@@ -265,8 +344,8 @@ def main(argv: list[str]) -> int:
         description="Measure how far in advance a sneak / OV-sneak "
                     "screening happened vs. the German cinema release.")
     ap.add_argument("export_pos", nargs="?", metavar="EXPORT",
-                    help="Letterboxd data export zip (auto-detected next to "
-                         "the repo); a fresh download reflects new entries")
+                    help="Letterboxd data export zip (default: newest zip "
+                         "in ./data/exports)")
     ap.add_argument("--export", metavar="PATH",
                     help="same as the positional argument (kept for "
                          "compatibility with sneak-gap.py)")
@@ -275,7 +354,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--no-lookup", action="store_true",
                     help="only list the sneak films, no TMDB lookups")
     ap.add_argument("--csv", metavar="FILE",
-                    help="also write results as CSV")
+                    default="data/sneak/sneak-gap.csv",
+                    help="write results as CSV (default: "
+                         "data/sneak/sneak-gap.csv)")
     ap.add_argument("--markdown", metavar="FILE",
                     help="also write results as a Markdown file")
     ap.add_argument("--sleep", type=float, default=0.25,
@@ -288,8 +369,8 @@ def main(argv: list[str]) -> int:
     export = Path(export_arg) if export_arg else find_export()
     if export is None or not export.exists():
         print("error: no Letterboxd data export found; download one from "
-              "https://letterboxd.com/settings/data/ and pass its path or "
-              "place it next to the repo", file=sys.stderr)
+              "https://letterboxd.com/settings/data/ and place it in "
+              "./data/exports or pass its path", file=sys.stderr)
         return 1
 
     try:
@@ -323,7 +404,9 @@ def main(argv: list[str]) -> int:
               file=sys.stderr)
         return 1
 
-    cache_path = Path.cwd() / "sneak-cache.json"
+    cache_dir = Path.cwd() / "data" / "sneak"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache_path = cache_dir / "sneak-cache.json"
     cache = load_cache(cache_path)
     fill_kinostarts(sneaks, TMDB(api_key, args.sleep), cache, cache_path)
 

@@ -30,9 +30,13 @@ class Entry:
 
 
 def find_export() -> Path | None:
-    """Locate the newest Letterboxd backup zip near the repo."""
+    """Locate the newest Letterboxd backup zip.
+
+    Default location: ``./data/exports/``. Falls back to the legacy
+    locations (repo root and its parent) for old setups.
+    """
     hits = []
-    for d in (Path.cwd(), Path.cwd().parent):
+    for d in (Path.cwd() / "data" / "exports", Path.cwd(), Path.cwd().parent):
         hits.extend(d.glob("letterboxd-*.zip"))
     return max(hits, key=lambda p: p.stat().st_mtime) if hits else None
 

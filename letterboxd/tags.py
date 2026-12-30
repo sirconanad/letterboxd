@@ -268,7 +268,7 @@ def main(argv: list[str]) -> int:
         description="Analyse a Letterboxd diary export's tags.")
     parser.add_argument("export", nargs="?",
                         help="Path to a Letterboxd data export zip "
-                             "(auto-detected next to the repo)")
+                             "(default: newest zip in ./data/exports)")
     parser.add_argument("--top", type=int, default=10,
                         help="Number of top tags to fetch in detail "
                              "(default 10)")
@@ -298,8 +298,8 @@ def main(argv: list[str]) -> int:
     path = Path(args.export) if args.export else find_export()
     if path is None or not path.exists():
         print("error: no Letterboxd data export found; download one from "
-              "https://letterboxd.com/settings/data/ and pass its path or "
-              "place it next to the repo", file=sys.stderr)
+              "https://letterboxd.com/settings/data/ and place it in "
+              "./data/exports or pass its path", file=sys.stderr)
         return 1
 
     year = args.year or date.today().year

@@ -28,7 +28,7 @@ from .common import load_dotenv
 # TMDB poster lookups for the Favorites section (best-effort, cached).
 TMDB_IMAGE = "https://image.tmdb.org/t/p/w185"
 POSTER_CACHE_PATH = Path("poster-cache.json")
-SNEAK_CSV_DEFAULT = "sneak-gap.csv"
+SNEAK_CSV_DEFAULT = "data/sneak/sneak-gap.csv"
 
 
 def _tmdb_key() -> str:
@@ -458,9 +458,9 @@ def main(args: list[str]) -> int:
         prog="letterboxd site",
         description="Generate a static highlights page from the diary "
                     "record and the sneak results CSV.")
-    ap.add_argument("-o", "--out", default="site/index.html")
-    ap.add_argument("--diary", default="diary.json")
-    ap.add_argument("--sneaks", default=SNEAK_CSV_DEFAULT)
+    ap.add_argument("-o", "--out", default="data/site/index.html")
+    ap.add_argument("--diary", default="data/diary.json")
+    ap.add_argument("--sneaks", default="data/sneak/sneak-gap.csv")
     ns = ap.parse_args(args)
 
     diary = load_diary(Path(ns.diary))
