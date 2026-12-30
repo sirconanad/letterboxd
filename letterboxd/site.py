@@ -211,7 +211,9 @@ def favorites_html(diary: list[dict]) -> str:
     items = [(t, es) for t, es in grouped.items() if len(es) >= 3]
     if not items:
         return "<p>No films watched 3+ times yet.</p>"
-    items.sort(key=lambda kv: max(e["when"] for e in kv[1]), reverse=True)
+    # Most-watched first; ties broken by most-recent viewing date.
+    items.sort(key=lambda kv: (len(kv[1]), max(e["when"] for e in kv[1])),
+               reverse=True)
     # Representative year = film year of the most recent viewing, so the
     # poster matches the film actually watched (Ghost in the Shell 1995,
     # not the 2017 remake).
