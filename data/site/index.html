@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sirconanad · Letterboxd Highlights</title>
+<meta name="description" content="sirconanad's Letterboxd highlights: contribution graphs of films watched, monthly activity, most-used tags, favorites and sneak-preview viewings compared with their German cinema releases.">
+<meta name="author" content="sirconanad">
+<meta name="theme-color" content="#0f1115">
+<link rel="canonical" href="https://sirconanad.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sirconanad · cinema">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="sirconanad · Letterboxd Highlights">
+<meta property="og:description" content="Films watched, monthly activity, tags, favorites and sneak-preview viewings vs. German cinema releases.">
+<meta property="og:url" content="https://sirconanad.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="sirconanad · Letterboxd Highlights">
+<meta name="twitter:description" content="Films watched, monthly activity, tags, favorites and sneak-preview viewings vs. German cinema releases.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://sirconanad.github.io/","name":"sirconanad · cinema","description":"sirconanad's Letterboxd highlights: films watched, monthly activity, tags, favorites and sneak-preview viewings vs. German cinema releases."}</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b;
+          --text:#e7e9ee; --muted:#9aa3b2; --accent:#7ee08e;
+          --accent2:#3fb950; --late:#f58d8d; --border:#2a2f3a;
+          color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html { font-size:16px; }
+  body { margin:0; font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,
+         Arial,sans-serif; background:var(--bg); color:var(--text); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 20px 60px; }
+  header { border-bottom:1px solid var(--border); padding-bottom:18px;
+           margin-bottom:26px; }
+  h1 { margin:0 0 4px; font-size:28px; }
+  h1 .dot { color:var(--accent2); }
+  .sub { color:var(--muted); }
+  h2 { font-size:20px; margin:40px 0 14px; }
+  h2 small { color:var(--muted); font-weight:400; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+           gap:12px; }
+  .stat { background:var(--panel); border:1px solid var(--border);
+           border-radius:10px; padding:14px 16px; }
+  .stat-value { font-size:22px; font-weight:700; }
+  .stat-label { color:var(--muted); font-size:12.5px; margin-top:2px; }
+  .stat-value.accent { color:var(--accent); }
+  svg { width:100%; height:auto; }
+  .panel { background:var(--panel); border:1px solid var(--border);
+           border-radius:10px; padding:16px 18px; }
+  .tags { display:grid; gap:7px; }
+  .tag { display:grid; grid-template-columns:1fr 60% 44px; gap:10px;
+          align-items:center; }
+  .tag-name { font-size:13.5px; overflow:hidden; text-overflow:ellipsis;
+              white-space:nowrap; }
+  .tag-bar { background:var(--panel2); border-radius:6px;
+          height:10px; overflow:hidden; }
+  .tag-fill { display:block; height:100%;
+          background:linear-gradient(90deg,var(--accent2),var(--accent));
+          border-radius:6px; }
+  .tag-count { text-align:right; color:var(--muted);
+          font-size:12.5px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:var(--panel2); border:1px solid var(--border);
+          padding:6px 12px; border-radius:999px; font-size:13.5px; }
+  .chip-star { color:#f7b32b; } .chip em { color:var(--muted);
+          font-style:normal; font-size:12px; }
+  .favorites { display:grid; grid-template-columns:repeat(auto-fill,
+          minmax(120px,1fr)); gap:14px; }
+  .fposter { position:relative; display:block; line-height:0; }
+  .fposter img { width:100%; aspect-ratio:2/3; object-fit:cover;
+          border-radius:8px; border:1px solid var(--border); }
+  .fwatched { color:var(--muted); font-size:11.5px; margin-top:2px;
+          line-height:1.35; }
+  .fname { font-size:12.5px; margin-top:6px; line-height:1.25; }
+  .fwatch-n { color:var(--muted); }
+  .fplaceholder { display:flex; align-items:center; justify-content:center;
+          width:100%; aspect-ratio:2/3; border-radius:8px; font-size:34px;
+          color:var(--muted); background:linear-gradient(135deg,
+          var(--panel2),var(--panel)); }
+  .year { margin:6px 0 18px; }
+  .year-label { text-align:center; color:var(--muted); font-size:13px;
+          margin-bottom:4px; letter-spacing:.08em; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th, td { padding:7px 10px; border-bottom:1px solid var(--border);
+          text-align:left; white-space:nowrap; }
+  th { position:sticky; top:0; background:var(--panel); }
+  .t-gap { text-align:right; }
+  .gap { font-weight:700; } .gap-ahead { color:var(--accent); }
+  .gap-late { color:var(--late); } .gap-grey { color:var(--muted); }
+  .t-title { white-space:normal; min-width:180px; }
+  .t-tags { color:var(--muted); white-space:normal; max-width:220px; }
+  .t-rating { text-align:center; }
+  .t-like { text-align:center; } .like { color:var(--late); }
+  .scroll { overflow:auto; max-height:520px; border:1px solid var(--border);
+          border-radius:10px; }
+  .subtle { color:var(--muted); font-size:13px; }
+  footer { color:var(--muted); font-size:12.5px; margin-top:48px;
+          border-top:1px solid var(--border); padding-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>sirconanad<span class="dot" aria-hidden="true">·</span>cinema</h1>
+  <div class="sub">Letterboxd highlights · 2026-12-30</div>
+</header>
+
+<h2>Overview</h2>
+<div class="stats"><div class="stat"><div class="stat-value accent">741</div><div class='stat-label'>Films since 2024 (3 years)</div></div><div class="stat"><div class="stat-value accent">1.94</div><div class='stat-label'>Average rating (5-point scale)</div></div><div class="stat"><div class="stat-value accent">334</div><div class='stat-label'>Liked</div></div><div class="stat"><div class="stat-value accent">102</div><div class='stat-label'>Rewatches</div></div><div class="stat"><div class="stat-value accent">21.0 days</div><div class='stat-label'>Sneak before cinema release</div></div></div>
+
+<h2>Cinema days <small>(films per day, per year)</small></h2>
+<div class="panel"><div class="year"><div class="year-label">2026</div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Films watched per day in 2026" width="763" height="122" viewBox="0 0 763 122">
+<rect width="100%" height="100%" fill="#1f2430"/>
+<text x="12" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Jan</text>
+<text x="82" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Feb</text>
+<text x="138" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Mar</text>
+<text x="194" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Apr</text>
+<text x="250" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">May</text>
+<text x="320" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Jun</text>
+<text x="376" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Jul</text>
+<text x="432" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Aug</text>
+<text x="502" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Sep</text>
+<text x="558" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Oct</text>
+<text x="628" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Nov</text>
+<text x="684" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Dec</text>
+<text x="740" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Jan</text>
+<text x="8" y="21" font-family="sans-serif" font-size="10" text-anchor="end" fill="#9aa3b2">S</text>
+<text x="8" y="49" font-family="sans-serif" font-size="10" text-anchor="end" fill="#9aa3b2">T</text>
+<text x="8" y="77" font-family="sans-serif" font-size="10" text-anchor="end" fill="#9aa3b2">T</text>
+<text x="8" y="105" font-family="sans-serif" font-size="10" text-anchor="end" fill="#9aa3b2">S</text>
+<rect x="12" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Jan 2026</title></rect>
+<rect x="12" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-02</title></rect>
+<rect x="12" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-03</title></rect>
+<rect x="26" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-04</title></rect>
+<rect x="26" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Jan 2026</title></rect>
+<rect x="26" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-06</title></rect>
+<rect x="26" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 07 Jan 2026</title></rect>
+<rect x="26" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-08</title></rect>
+<rect x="26" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-09</title></rect>
+<rect x="26" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-10</title></rect>
+<rect x="40" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-11</title></rect>
+<rect x="40" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 12 Jan 2026</title></rect>
+<rect x="40" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-13</title></rect>
+<rect x="40" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Jan 2026</title></rect>
+<rect x="40" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-15</title></rect>
+<rect x="40" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-16</title></rect>
+<rect x="40" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-17</title></rect>
+<rect x="54" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-18</title></rect>
+<rect x="54" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 19 Jan 2026</title></rect>
+<rect x="54" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 20 Jan 2026</title></rect>
+<rect x="54" y="54" width="11" height="11" rx="2.5" fill="#30a14e"><title>6 films watched on 21 Jan 2026</title></rect>
+<rect x="54" y="68" width="11" height="11" rx="2.5" fill="#40c463"><title>4 films watched on 22 Jan 2026</title></rect>
+<rect x="54" y="82" width="11" height="11" rx="2.5" fill="#30a14e"><title>9 films watched on 23 Jan 2026</title></rect>
+<rect x="54" y="96" width="11" height="11" rx="2.5" fill="#216e39"><title>14 films watched on 24 Jan 2026</title></rect>
+<rect x="68" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-25</title></rect>
+<rect x="68" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Jan 2026</title></rect>
+<rect x="68" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-27</title></rect>
+<rect x="68" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 28 Jan 2026</title></rect>
+<rect x="68" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-29</title></rect>
+<rect x="68" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-30</title></rect>
+<rect x="68" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-01-31</title></rect>
+<rect x="82" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-01</title></rect>
+<rect x="82" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-02</title></rect>
+<rect x="82" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-03</title></rect>
+<rect x="82" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-04</title></rect>
+<rect x="82" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-05</title></rect>
+<rect x="82" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-06</title></rect>
+<rect x="82" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-07</title></rect>
+<rect x="96" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-08</title></rect>
+<rect x="96" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-09</title></rect>
+<rect x="96" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-10</title></rect>
+<rect x="96" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 Feb 2026</title></rect>
+<rect x="96" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 12 Feb 2026</title></rect>
+<rect x="96" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-13</title></rect>
+<rect x="96" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Feb 2026</title></rect>
+<rect x="110" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 15 Feb 2026</title></rect>
+<rect x="110" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 Feb 2026</title></rect>
+<rect x="110" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-17</title></rect>
+<rect x="110" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 18 Feb 2026</title></rect>
+<rect x="110" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 19 Feb 2026</title></rect>
+<rect x="110" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-20</title></rect>
+<rect x="110" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-21</title></rect>
+<rect x="124" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 22 Feb 2026</title></rect>
+<rect x="124" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 23 Feb 2026</title></rect>
+<rect x="124" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-24</title></rect>
+<rect x="124" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Feb 2026</title></rect>
+<rect x="124" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Feb 2026</title></rect>
+<rect x="124" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-27</title></rect>
+<rect x="124" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-02-28</title></rect>
+<rect x="138" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Mar 2026</title></rect>
+<rect x="138" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 02 Mar 2026</title></rect>
+<rect x="138" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 03 Mar 2026</title></rect>
+<rect x="138" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 Mar 2026</title></rect>
+<rect x="138" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Mar 2026</title></rect>
+<rect x="138" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-03-06</title></rect>
+<rect x="138" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-03-07</title></rect>
+<rect x="152" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 08 Mar 2026</title></rect>
+<rect x="152" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 09 Mar 2026</title></rect>
+<rect x="152" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-03-10</title></rect>
+<rect x="152" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 Mar 2026</title></rect>
+<rect x="152" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 12 Mar 2026</title></rect>
+<rect x="152" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-03-13</title></rect>
+<rect x="152" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-03-14</title></rect>
+<rect x="166" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 15 Mar 2026</title></rect>
+<rect x="166" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 Mar 2026</title></rect>
+<rect x="166" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Mar 2026</title></rect>
+<rect x="166" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 18 Mar 2026</title></rect>
+<rect x="166" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 19 Mar 2026</title></rect>
+<rect x="166" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Mar 2026</title></rect>
+<rect x="166" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-03-21</title></rect>
+<rect x="180" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 22 Mar 2026</title></rect>
+<rect x="180" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 23 Mar 2026</title></rect>
+<rect x="180" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 24 Mar 2026</title></rect>
+<rect x="180" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Mar 2026</title></rect>
+<rect x="180" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Mar 2026</title></rect>
+<rect x="180" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 27 Mar 2026</title></rect>
+<rect x="180" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 28 Mar 2026</title></rect>
+<rect x="194" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 29 Mar 2026</title></rect>
+<rect x="194" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 30 Mar 2026</title></rect>
+<rect x="194" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 31 Mar 2026</title></rect>
+<rect x="194" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Apr 2026</title></rect>
+<rect x="194" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 02 Apr 2026</title></rect>
+<rect x="194" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 03 Apr 2026</title></rect>
+<rect x="194" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-04-04</title></rect>
+<rect x="208" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-04-05</title></rect>
+<rect x="208" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 Apr 2026</title></rect>
+<rect x="208" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 07 Apr 2026</title></rect>
+<rect x="208" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 08 Apr 2026</title></rect>
+<rect x="208" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 09 Apr 2026</title></rect>
+<rect x="208" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-04-10</title></rect>
+<rect x="208" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-04-11</title></rect>
+<rect x="222" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 12 Apr 2026</title></rect>
+<rect x="222" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 13 Apr 2026</title></rect>
+<rect x="222" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-04-14</title></rect>
+<rect x="222" y="54" width="11" height="11" rx="2.5" fill="#40c463"><title>5 films watched on 15 Apr 2026</title></rect>
+<rect x="222" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 16 Apr 2026</title></rect>
+<rect x="222" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 17 Apr 2026</title></rect>
+<rect x="222" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 18 Apr 2026</title></rect>
+<rect x="236" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 19 Apr 2026</title></rect>
+<rect x="236" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Apr 2026</title></rect>
+<rect x="236" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-04-21</title></rect>
+<rect x="236" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 22 Apr 2026</title></rect>
+<rect x="236" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 23 Apr 2026</title></rect>
+<rect x="236" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-04-24</title></rect>
+<rect x="236" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-04-25</title></rect>
+<rect x="250" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Apr 2026</title></rect>
+<rect x="250" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 27 Apr 2026</title></rect>
+<rect x="250" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-04-28</title></rect>
+<rect x="250" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 29 Apr 2026</title></rect>
+<rect x="250" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 30 Apr 2026</title></rect>
+<rect x="250" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-05-01</title></rect>
+<rect x="250" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-05-02</title></rect>
+<rect x="264" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 03 May 2026</title></rect>
+<rect x="264" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 May 2026</title></rect>
+<rect x="264" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 May 2026</title></rect>
+<rect x="264" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 May 2026</title></rect>
+<rect x="264" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-05-07</title></rect>
+<rect x="264" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-05-08</title></rect>
+<rect x="264" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-05-09</title></rect>
+<rect x="278" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 10 May 2026</title></rect>
+<rect x="278" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 May 2026</title></rect>
+<rect x="278" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 12 May 2026</title></rect>
+<rect x="278" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 13 May 2026</title></rect>
+<rect x="278" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-05-14</title></rect>
+<rect x="278" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-05-15</title></rect>
+<rect x="278" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 May 2026</title></rect>
+<rect x="292" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 May 2026</title></rect>
+<rect x="292" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 18 May 2026</title></rect>
+<rect x="292" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 19 May 2026</title></rect>
+<rect x="292" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 May 2026</title></rect>
+<rect x="292" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-05-21</title></rect>
+<rect x="292" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 22 May 2026</title></rect>
+<rect x="292" y="96" width="11" height="11" rx="2.5" fill="#30a14e"><title>6 films watched on 23 May 2026</title></rect>
+<rect x="306" y="12" width="11" height="11" rx="2.5" fill="#40c463"><title>5 films watched on 24 May 2026</title></rect>
+<rect x="306" y="26" width="11" height="11" rx="2.5" fill="#40c463"><title>5 films watched on 25 May 2026</title></rect>
+<rect x="306" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 May 2026</title></rect>
+<rect x="306" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 27 May 2026</title></rect>
+<rect x="306" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-05-28</title></rect>
+<rect x="306" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-05-29</title></rect>
+<rect x="306" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-05-30</title></rect>
+<rect x="320" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-05-31</title></rect>
+<rect x="320" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-01</title></rect>
+<rect x="320" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 02 Jun 2026</title></rect>
+<rect x="320" y="54" width="11" height="11" rx="2.5" fill="#40c463"><title>5 films watched on 03 Jun 2026</title></rect>
+<rect x="320" y="68" width="11" height="11" rx="2.5" fill="#40c463"><title>4 films watched on 04 Jun 2026</title></rect>
+<rect x="320" y="82" width="11" height="11" rx="2.5" fill="#40c463"><title>5 films watched on 05 Jun 2026</title></rect>
+<rect x="320" y="96" width="11" height="11" rx="2.5" fill="#30a14e"><title>6 films watched on 06 Jun 2026</title></rect>
+<rect x="334" y="12" width="11" height="11" rx="2.5" fill="#40c463"><title>5 films watched on 07 Jun 2026</title></rect>
+<rect x="334" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-08</title></rect>
+<rect x="334" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-09</title></rect>
+<rect x="334" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-10</title></rect>
+<rect x="334" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-11</title></rect>
+<rect x="334" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-12</title></rect>
+<rect x="334" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-13</title></rect>
+<rect x="348" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-14</title></rect>
+<rect x="348" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 15 Jun 2026</title></rect>
+<rect x="348" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-16</title></rect>
+<rect x="348" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Jun 2026</title></rect>
+<rect x="348" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 18 Jun 2026</title></rect>
+<rect x="348" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 19 Jun 2026</title></rect>
+<rect x="348" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-20</title></rect>
+<rect x="362" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 21 Jun 2026</title></rect>
+<rect x="362" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 22 Jun 2026</title></rect>
+<rect x="362" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-23</title></rect>
+<rect x="362" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 24 Jun 2026</title></rect>
+<rect x="362" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Jun 2026</title></rect>
+<rect x="362" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-26</title></rect>
+<rect x="362" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-27</title></rect>
+<rect x="376" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 28 Jun 2026</title></rect>
+<rect x="376" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 29 Jun 2026</title></rect>
+<rect x="376" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-06-30</title></rect>
+<rect x="376" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Jul 2026</title></rect>
+<rect x="376" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 02 Jul 2026</title></rect>
+<rect x="376" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-07-03</title></rect>
+<rect x="376" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-07-04</title></rect>
+<rect x="390" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Jul 2026</title></rect>
+<rect x="390" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 Jul 2026</title></rect>
+<rect x="390" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-07-07</title></rect>
+<rect x="390" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 08 Jul 2026</title></rect>
+<rect x="390" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 09 Jul 2026</title></rect>
+<rect x="390" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-07-10</title></rect>
+<rect x="390" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-07-11</title></rect>
+<rect x="404" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 12 Jul 2026</title></rect>
+<rect x="404" y="26" width="11" height="11" rx="2.5" fill="#40c463"><title>4 films watched on 13 Jul 2026</title></rect>
+<rect x="404" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-07-14</title></rect>
+<rect x="404" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 15 Jul 2026</title></rect>
+<rect x="404" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 Jul 2026</title></rect>
+<rect x="404" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-07-17</title></rect>
+<rect x="404" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-07-18</title></rect>
+<rect x="418" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 19 Jul 2026</title></rect>
+<rect x="418" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Jul 2026</title></rect>
+<rect x="418" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-07-21</title></rect>
+<rect x="418" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 22 Jul 2026</title></rect>
+<rect x="418" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 23 Jul 2026</title></rect>
+<rect x="418" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-07-24</title></rect>
+<rect x="418" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Jul 2026</title></rect>
+<rect x="432" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Jul 2026</title></rect>
+<rect x="432" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 27 Jul 2026</title></rect>
+<rect x="432" y="40" width="11" height="11" rx="2.5" fill="#30a14e"><title>6 films watched on 28 Jul 2026</title></rect>
+<rect x="432" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 29 Jul 2026</title></rect>
+<rect x="432" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 30 Jul 2026</title></rect>
+<rect x="432" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-07-31</title></rect>
+<rect x="432" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Aug 2026</title></rect>
+<rect x="446" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-08-02</title></rect>
+<rect x="446" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 03 Aug 2026</title></rect>
+<rect x="446" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 Aug 2026</title></rect>
+<rect x="446" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Aug 2026</title></rect>
+<rect x="446" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 Aug 2026</title></rect>
+<rect x="446" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 07 Aug 2026</title></rect>
+<rect x="446" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-08-08</title></rect>
+<rect x="460" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-08-09</title></rect>
+<rect x="460" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 10 Aug 2026</title></rect>
+<rect x="460" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-08-11</title></rect>
+<rect x="460" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 12 Aug 2026</title></rect>
+<rect x="460" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 13 Aug 2026</title></rect>
+<rect x="460" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Aug 2026</title></rect>
+<rect x="460" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-08-15</title></rect>
+<rect x="474" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 Aug 2026</title></rect>
+<rect x="474" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Aug 2026</title></rect>
+<rect x="474" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 18 Aug 2026</title></rect>
+<rect x="474" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 19 Aug 2026</title></rect>
+<rect x="474" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 20 Aug 2026</title></rect>
+<rect x="474" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 21 Aug 2026</title></rect>
+<rect x="474" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-08-22</title></rect>
+<rect x="488" y="12" width="11" height="11" rx="2.5" fill="#40c463"><title>5 films watched on 23 Aug 2026</title></rect>
+<rect x="488" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 24 Aug 2026</title></rect>
+<rect x="488" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Aug 2026</title></rect>
+<rect x="488" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Aug 2026</title></rect>
+<rect x="488" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 27 Aug 2026</title></rect>
+<rect x="488" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-08-28</title></rect>
+<rect x="488" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 29 Aug 2026</title></rect>
+<rect x="502" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 30 Aug 2026</title></rect>
+<rect x="502" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 31 Aug 2026</title></rect>
+<rect x="502" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Sep 2026</title></rect>
+<rect x="502" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 02 Sep 2026</title></rect>
+<rect x="502" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 03 Sep 2026</title></rect>
+<rect x="502" y="82" width="11" height="11" rx="2.5" fill="#30a14e"><title>6 films watched on 04 Sep 2026</title></rect>
+<rect x="502" y="96" width="11" height="11" rx="2.5" fill="#216e39"><title>11 films watched on 05 Sep 2026</title></rect>
+<rect x="516" y="12" width="11" height="11" rx="2.5" fill="#216e39"><title>14 films watched on 06 Sep 2026</title></rect>
+<rect x="516" y="26" width="11" height="11" rx="2.5" fill="#40c463"><title>4 films watched on 07 Sep 2026</title></rect>
+<rect x="516" y="40" width="11" height="11" rx="2.5" fill="#40c463"><title>5 films watched on 08 Sep 2026</title></rect>
+<rect x="516" y="54" width="11" height="11" rx="2.5" fill="#40c463"><title>4 films watched on 09 Sep 2026</title></rect>
+<rect x="516" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 10 Sep 2026</title></rect>
+<rect x="516" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-09-11</title></rect>
+<rect x="516" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-09-12</title></rect>
+<rect x="530" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-09-13</title></rect>
+<rect x="530" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Sep 2026</title></rect>
+<rect x="530" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 15 Sep 2026</title></rect>
+<rect x="530" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 16 Sep 2026</title></rect>
+<rect x="530" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-09-17</title></rect>
+<rect x="530" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-09-18</title></rect>
+<rect x="530" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-09-19</title></rect>
+<rect x="544" y="12" width="11" height="11" rx="2.5" fill="#40c463"><title>5 films watched on 20 Sep 2026</title></rect>
+<rect x="544" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 21 Sep 2026</title></rect>
+<rect x="544" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-09-22</title></rect>
+<rect x="544" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 23 Sep 2026</title></rect>
+<rect x="544" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-09-24</title></rect>
+<rect x="544" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-09-25</title></rect>
+<rect x="544" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Sep 2026</title></rect>
+<rect x="558" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 27 Sep 2026</title></rect>
+<rect x="558" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 28 Sep 2026</title></rect>
+<rect x="558" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-09-29</title></rect>
+<rect x="558" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 30 Sep 2026</title></rect>
+<rect x="558" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-10-01</title></rect>
+<rect x="558" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 02 Oct 2026</title></rect>
+<rect x="558" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 03 Oct 2026</title></rect>
+<rect x="572" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 Oct 2026</title></rect>
+<rect x="572" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Oct 2026</title></rect>
+<rect x="572" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 06 Oct 2026</title></rect>
+<rect x="572" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 07 Oct 2026</title></rect>
+<rect x="572" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 08 Oct 2026</title></rect>
+<rect x="572" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 09 Oct 2026</title></rect>
+<rect x="572" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 10 Oct 2026</title></rect>
+<rect x="586" y="12" width="11" height="11" rx="2.5" fill="#30a14e"><title>6 films watched on 11 Oct 2026</title></rect>
+<rect x="586" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 12 Oct 2026</title></rect>
+<rect x="586" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-10-13</title></rect>
+<rect x="586" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Oct 2026</title></rect>
+<rect x="586" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-10-15</title></rect>
+<rect x="586" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-10-16</title></rect>
+<rect x="586" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Oct 2026</title></rect>
+<rect x="600" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-10-18</title></rect>
+<rect x="600" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 19 Oct 2026</title></rect>
+<rect x="600" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-10-20</title></rect>
+<rect x="600" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 21 Oct 2026</title></rect>
+<rect x="600" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-10-22</title></rect>
+<rect x="600" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-10-23</title></rect>
+<rect x="600" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-10-24</title></rect>
+<rect x="614" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 25 Oct 2026</title></rect>
+<rect x="614" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Oct 2026</title></rect>
+<rect x="614" y="40" width="11" height="11" rx="2.5" fill="#40c463"><title>5 films watched on 27 Oct 2026</title></rect>
+<rect x="614" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 28 Oct 2026</title></rect>
+<rect x="614" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 29 Oct 2026</title></rect>
+<rect x="614" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-10-30</title></rect>
+<rect x="614" y="96" width="11" height="11" rx="2.5" fill="#40c463"><title>4 films watched on 31 Oct 2026</title></rect>
+<rect x="628" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Nov 2026</title></rect>
+<rect x="628" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 02 Nov 2026</title></rect>
+<rect x="628" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 03 Nov 2026</title></rect>
+<rect x="628" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 Nov 2026</title></rect>
+<rect x="628" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Nov 2026</title></rect>
+<rect x="628" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 Nov 2026</title></rect>
+<rect x="628" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-11-07</title></rect>
+<rect x="642" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 08 Nov 2026</title></rect>
+<rect x="642" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 09 Nov 2026</title></rect>
+<rect x="642" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 10 Nov 2026</title></rect>
+<rect x="642" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 Nov 2026</title></rect>
+<rect x="642" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 12 Nov 2026</title></rect>
+<rect x="642" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 13 Nov 2026</title></rect>
+<rect x="642" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 14 Nov 2026</title></rect>
+<rect x="656" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 15 Nov 2026</title></rect>
+<rect x="656" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 Nov 2026</title></rect>
+<rect x="656" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 17 Nov 2026</title></rect>
+<rect x="656" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 18 Nov 2026</title></rect>
+<rect x="656" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 19 Nov 2026</title></rect>
+<rect x="656" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Nov 2026</title></rect>
+<rect x="656" y="96" width="11" height="11" rx="2.5" fill="#30a14e"><title>8 films watched on 21 Nov 2026</title></rect>
+<rect x="670" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 22 Nov 2026</title></rect>
+<rect x="670" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 23 Nov 2026</title></rect>
+<rect x="670" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 24 Nov 2026</title></rect>
+<rect x="670" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 25 Nov 2026</title></rect>
+<rect x="670" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 26 Nov 2026</title></rect>
+<rect x="670" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 27 Nov 2026</title></rect>
+<rect x="670" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 28 Nov 2026</title></rect>
+<rect x="684" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 29 Nov 2026</title></rect>
+<rect x="684" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 30 Nov 2026</title></rect>
+<rect x="684" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 01 Dec 2026</title></rect>
+<rect x="684" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 02 Dec 2026</title></rect>
+<rect x="684" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 03 Dec 2026</title></rect>
+<rect x="684" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 Dec 2026</title></rect>
+<rect x="684" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 05 Dec 2026</title></rect>
+<rect x="698" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 06 Dec 2026</title></rect>
+<rect x="698" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 07 Dec 2026</title></rect>
+<rect x="698" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 08 Dec 2026</title></rect>
+<rect x="698" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 09 Dec 2026</title></rect>
+<rect x="698" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 10 Dec 2026</title></rect>
+<rect x="698" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 Dec 2026</title></rect>
+<rect x="698" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 12 Dec 2026</title></rect>
+<rect x="712" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 13 Dec 2026</title></rect>
+<rect x="712" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Dec 2026</title></rect>
+<rect x="712" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 15 Dec 2026</title></rect>
+<rect x="712" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 Dec 2026</title></rect>
+<rect x="712" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Dec 2026</title></rect>
+<rect x="712" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 18 Dec 2026</title></rect>
+<rect x="712" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 19 Dec 2026</title></rect>
+<rect x="726" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>3 films watched on 20 Dec 2026</title></rect>
+<rect x="726" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 21 Dec 2026</title></rect>
+<rect x="726" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 22 Dec 2026</title></rect>
+<rect x="726" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 23 Dec 2026</title></rect>
+<rect x="726" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 24 Dec 2026</title></rect>
+<rect x="726" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-12-25</title></rect>
+<rect x="726" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Dec 2026</title></rect>
+<rect x="740" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 27 Dec 2026</title></rect>
+<rect x="740" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 28 Dec 2026</title></rect>
+<rect x="740" y="40" width="11" height="11" rx="2.5" fill="#40c463"><title>4 films watched on 29 Dec 2026</title></rect>
+<rect x="740" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2026-12-30</title></rect>
+</svg>
+</div>
+<div class="year"><div class="year-label">2025</div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Films watched per day in 2025" width="763" height="122" viewBox="0 0 763 122">
+<rect width="100%" height="100%" fill="#1f2430"/>
+<text x="12" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Jan</text>
+<text x="68" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Feb</text>
+<text x="124" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Mar</text>
+<text x="194" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Apr</text>
+<text x="250" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">May</text>
+<text x="320" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Jun</text>
+<text x="376" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Jul</text>
+<text x="432" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Aug</text>
+<text x="502" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Sep</text>
+<text x="558" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Oct</text>
+<text x="614" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Nov</text>
+<text x="684" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Dec</text>
+<text x="740" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Jan</text>
+<text x="8" y="21" font-family="sans-serif" font-size="10" text-anchor="end" fill="#9aa3b2">S</text>
+<text x="8" y="49" font-family="sans-serif" font-size="10" text-anchor="end" fill="#9aa3b2">T</text>
+<text x="8" y="77" font-family="sans-serif" font-size="10" text-anchor="end" fill="#9aa3b2">T</text>
+<text x="8" y="105" font-family="sans-serif" font-size="10" text-anchor="end" fill="#9aa3b2">S</text>
+<rect x="12" y="54" width="11" height="11" rx="2.5" fill="#30a14e"><title>4 films watched on 01 Jan 2025</title></rect>
+<rect x="12" y="68" width="11" height="11" rx="2.5" fill="#40c463"><title>3 films watched on 02 Jan 2025</title></rect>
+<rect x="12" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-03</title></rect>
+<rect x="12" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-04</title></rect>
+<rect x="26" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-05</title></rect>
+<rect x="26" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-06</title></rect>
+<rect x="26" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-07</title></rect>
+<rect x="26" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-08</title></rect>
+<rect x="26" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-09</title></rect>
+<rect x="26" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 10 Jan 2025</title></rect>
+<rect x="26" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-11</title></rect>
+<rect x="40" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 12 Jan 2025</title></rect>
+<rect x="40" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 13 Jan 2025</title></rect>
+<rect x="40" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Jan 2025</title></rect>
+<rect x="40" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-15</title></rect>
+<rect x="40" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-16</title></rect>
+<rect x="40" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-17</title></rect>
+<rect x="40" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-18</title></rect>
+<rect x="54" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-19</title></rect>
+<rect x="54" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-20</title></rect>
+<rect x="54" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-21</title></rect>
+<rect x="54" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-22</title></rect>
+<rect x="54" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-23</title></rect>
+<rect x="54" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-24</title></rect>
+<rect x="54" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-25</title></rect>
+<rect x="68" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Jan 2025</title></rect>
+<rect x="68" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-27</title></rect>
+<rect x="68" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-28</title></rect>
+<rect x="68" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-29</title></rect>
+<rect x="68" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-30</title></rect>
+<rect x="68" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-01-31</title></rect>
+<rect x="68" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-01</title></rect>
+<rect x="82" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-02</title></rect>
+<rect x="82" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-03</title></rect>
+<rect x="82" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-04</title></rect>
+<rect x="82" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Feb 2025</title></rect>
+<rect x="82" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-06</title></rect>
+<rect x="82" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-07</title></rect>
+<rect x="82" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-08</title></rect>
+<rect x="96" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-09</title></rect>
+<rect x="96" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-10</title></rect>
+<rect x="96" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-11</title></rect>
+<rect x="96" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-12</title></rect>
+<rect x="96" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-13</title></rect>
+<rect x="96" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-14</title></rect>
+<rect x="96" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-15</title></rect>
+<rect x="110" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-16</title></rect>
+<rect x="110" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-17</title></rect>
+<rect x="110" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-18</title></rect>
+<rect x="110" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-19</title></rect>
+<rect x="110" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-20</title></rect>
+<rect x="110" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-21</title></rect>
+<rect x="110" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-22</title></rect>
+<rect x="124" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-23</title></rect>
+<rect x="124" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-24</title></rect>
+<rect x="124" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-25</title></rect>
+<rect x="124" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-26</title></rect>
+<rect x="124" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-27</title></rect>
+<rect x="124" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-02-28</title></rect>
+<rect x="124" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-01</title></rect>
+<rect x="138" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-02</title></rect>
+<rect x="138" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-03</title></rect>
+<rect x="138" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 Mar 2025</title></rect>
+<rect x="138" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Mar 2025</title></rect>
+<rect x="138" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 Mar 2025</title></rect>
+<rect x="138" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 07 Mar 2025</title></rect>
+<rect x="138" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 08 Mar 2025</title></rect>
+<rect x="152" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 09 Mar 2025</title></rect>
+<rect x="152" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-10</title></rect>
+<rect x="152" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 Mar 2025</title></rect>
+<rect x="152" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 12 Mar 2025</title></rect>
+<rect x="152" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 13 Mar 2025</title></rect>
+<rect x="152" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-14</title></rect>
+<rect x="152" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-15</title></rect>
+<rect x="166" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-16</title></rect>
+<rect x="166" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-17</title></rect>
+<rect x="166" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-18</title></rect>
+<rect x="166" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-19</title></rect>
+<rect x="166" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Mar 2025</title></rect>
+<rect x="166" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-21</title></rect>
+<rect x="166" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-22</title></rect>
+<rect x="180" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 23 Mar 2025</title></rect>
+<rect x="180" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-24</title></rect>
+<rect x="180" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-25</title></rect>
+<rect x="180" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-26</title></rect>
+<rect x="180" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 27 Mar 2025</title></rect>
+<rect x="180" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-28</title></rect>
+<rect x="180" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-29</title></rect>
+<rect x="194" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-30</title></rect>
+<rect x="194" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-03-31</title></rect>
+<rect x="194" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Apr 2025</title></rect>
+<rect x="194" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-02</title></rect>
+<rect x="194" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 03 Apr 2025</title></rect>
+<rect x="194" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-04</title></rect>
+<rect x="194" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Apr 2025</title></rect>
+<rect x="208" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-06</title></rect>
+<rect x="208" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-07</title></rect>
+<rect x="208" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-08</title></rect>
+<rect x="208" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-09</title></rect>
+<rect x="208" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 10 Apr 2025</title></rect>
+<rect x="208" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-11</title></rect>
+<rect x="208" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-12</title></rect>
+<rect x="222" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-13</title></rect>
+<rect x="222" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 14 Apr 2025</title></rect>
+<rect x="222" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-15</title></rect>
+<rect x="222" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-16</title></rect>
+<rect x="222" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Apr 2025</title></rect>
+<rect x="222" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-18</title></rect>
+<rect x="222" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-19</title></rect>
+<rect x="236" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Apr 2025</title></rect>
+<rect x="236" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-21</title></rect>
+<rect x="236" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-22</title></rect>
+<rect x="236" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-23</title></rect>
+<rect x="236" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-24</title></rect>
+<rect x="236" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-25</title></rect>
+<rect x="236" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-26</title></rect>
+<rect x="250" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-27</title></rect>
+<rect x="250" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-28</title></rect>
+<rect x="250" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-29</title></rect>
+<rect x="250" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-04-30</title></rect>
+<rect x="250" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-01</title></rect>
+<rect x="250" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-02</title></rect>
+<rect x="250" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 03 May 2025</title></rect>
+<rect x="264" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 May 2025</title></rect>
+<rect x="264" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-05</title></rect>
+<rect x="264" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 May 2025</title></rect>
+<rect x="264" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-07</title></rect>
+<rect x="264" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-08</title></rect>
+<rect x="264" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-09</title></rect>
+<rect x="264" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-10</title></rect>
+<rect x="278" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 May 2025</title></rect>
+<rect x="278" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-12</title></rect>
+<rect x="278" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-13</title></rect>
+<rect x="278" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-14</title></rect>
+<rect x="278" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-15</title></rect>
+<rect x="278" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-16</title></rect>
+<rect x="278" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-17</title></rect>
+<rect x="292" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 18 May 2025</title></rect>
+<rect x="292" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-19</title></rect>
+<rect x="292" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-20</title></rect>
+<rect x="292" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-21</title></rect>
+<rect x="292" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-22</title></rect>
+<rect x="292" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-23</title></rect>
+<rect x="292" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-24</title></rect>
+<rect x="306" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 May 2025</title></rect>
+<rect x="306" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-26</title></rect>
+<rect x="306" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-27</title></rect>
+<rect x="306" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-28</title></rect>
+<rect x="306" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 29 May 2025</title></rect>
+<rect x="306" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-05-30</title></rect>
+<rect x="306" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 31 May 2025</title></rect>
+<rect x="320" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Jun 2025</title></rect>
+<rect x="320" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 02 Jun 2025</title></rect>
+<rect x="320" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 03 Jun 2025</title></rect>
+<rect x="320" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 Jun 2025</title></rect>
+<rect x="320" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Jun 2025</title></rect>
+<rect x="320" y="82" width="11" height="11" rx="2.5" fill="#40c463"><title>3 films watched on 06 Jun 2025</title></rect>
+<rect x="320" y="96" width="11" height="11" rx="2.5" fill="#216e39"><title>5 films watched on 07 Jun 2025</title></rect>
+<rect x="334" y="12" width="11" height="11" rx="2.5" fill="#216e39"><title>5 films watched on 08 Jun 2025</title></rect>
+<rect x="334" y="26" width="11" height="11" rx="2.5" fill="#30a14e"><title>4 films watched on 09 Jun 2025</title></rect>
+<rect x="334" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-06-10</title></rect>
+<rect x="334" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 Jun 2025</title></rect>
+<rect x="334" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 12 Jun 2025</title></rect>
+<rect x="334" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-06-13</title></rect>
+<rect x="334" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-06-14</title></rect>
+<rect x="348" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-06-15</title></rect>
+<rect x="348" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-06-16</title></rect>
+<rect x="348" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-06-17</title></rect>
+<rect x="348" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-06-18</title></rect>
+<rect x="348" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 19 Jun 2025</title></rect>
+<rect x="348" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-06-20</title></rect>
+<rect x="348" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-06-21</title></rect>
+<rect x="362" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 22 Jun 2025</title></rect>
+<rect x="362" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 23 Jun 2025</title></rect>
+<rect x="362" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 24 Jun 2025</title></rect>
+<rect x="362" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Jun 2025</title></rect>
+<rect x="362" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Jun 2025</title></rect>
+<rect x="362" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 27 Jun 2025</title></rect>
+<rect x="362" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 28 Jun 2025</title></rect>
+<rect x="376" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 29 Jun 2025</title></rect>
+<rect x="376" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 30 Jun 2025</title></rect>
+<rect x="376" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-01</title></rect>
+<rect x="376" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 02 Jul 2025</title></rect>
+<rect x="376" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 03 Jul 2025</title></rect>
+<rect x="376" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-04</title></rect>
+<rect x="376" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-05</title></rect>
+<rect x="390" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 Jul 2025</title></rect>
+<rect x="390" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 07 Jul 2025</title></rect>
+<rect x="390" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-08</title></rect>
+<rect x="390" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 09 Jul 2025</title></rect>
+<rect x="390" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 10 Jul 2025</title></rect>
+<rect x="390" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-11</title></rect>
+<rect x="390" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-12</title></rect>
+<rect x="404" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 13 Jul 2025</title></rect>
+<rect x="404" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Jul 2025</title></rect>
+<rect x="404" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-15</title></rect>
+<rect x="404" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 Jul 2025</title></rect>
+<rect x="404" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Jul 2025</title></rect>
+<rect x="404" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-18</title></rect>
+<rect x="404" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-19</title></rect>
+<rect x="418" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-20</title></rect>
+<rect x="418" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 21 Jul 2025</title></rect>
+<rect x="418" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-22</title></rect>
+<rect x="418" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 23 Jul 2025</title></rect>
+<rect x="418" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-24</title></rect>
+<rect x="418" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-25</title></rect>
+<rect x="418" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-26</title></rect>
+<rect x="432" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-27</title></rect>
+<rect x="432" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 28 Jul 2025</title></rect>
+<rect x="432" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-07-29</title></rect>
+<rect x="432" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 30 Jul 2025</title></rect>
+<rect x="432" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 31 Jul 2025</title></rect>
+<rect x="432" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-01</title></rect>
+<rect x="432" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-02</title></rect>
+<rect x="446" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-03</title></rect>
+<rect x="446" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 Aug 2025</title></rect>
+<rect x="446" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Aug 2025</title></rect>
+<rect x="446" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 Aug 2025</title></rect>
+<rect x="446" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 07 Aug 2025</title></rect>
+<rect x="446" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-08</title></rect>
+<rect x="446" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-09</title></rect>
+<rect x="460" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-10</title></rect>
+<rect x="460" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 Aug 2025</title></rect>
+<rect x="460" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-12</title></rect>
+<rect x="460" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 13 Aug 2025</title></rect>
+<rect x="460" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Aug 2025</title></rect>
+<rect x="460" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-15</title></rect>
+<rect x="460" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-16</title></rect>
+<rect x="474" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-17</title></rect>
+<rect x="474" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 18 Aug 2025</title></rect>
+<rect x="474" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-19</title></rect>
+<rect x="474" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Aug 2025</title></rect>
+<rect x="474" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-21</title></rect>
+<rect x="474" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-22</title></rect>
+<rect x="474" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-23</title></rect>
+<rect x="488" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-24</title></rect>
+<rect x="488" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Aug 2025</title></rect>
+<rect x="488" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 26 Aug 2025</title></rect>
+<rect x="488" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 27 Aug 2025</title></rect>
+<rect x="488" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 28 Aug 2025</title></rect>
+<rect x="488" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-29</title></rect>
+<rect x="488" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-08-30</title></rect>
+<rect x="502" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 31 Aug 2025</title></rect>
+<rect x="502" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 01 Sep 2025</title></rect>
+<rect x="502" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 02 Sep 2025</title></rect>
+<rect x="502" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-03</title></rect>
+<rect x="502" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-04</title></rect>
+<rect x="502" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Sep 2025</title></rect>
+<rect x="502" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 Sep 2025</title></rect>
+<rect x="516" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-07</title></rect>
+<rect x="516" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-08</title></rect>
+<rect x="516" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-09</title></rect>
+<rect x="516" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-10</title></rect>
+<rect x="516" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 Sep 2025</title></rect>
+<rect x="516" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-12</title></rect>
+<rect x="516" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-13</title></rect>
+<rect x="530" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-14</title></rect>
+<rect x="530" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 15 Sep 2025</title></rect>
+<rect x="530" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 Sep 2025</title></rect>
+<rect x="530" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Sep 2025</title></rect>
+<rect x="530" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-18</title></rect>
+<rect x="530" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-19</title></rect>
+<rect x="530" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-20</title></rect>
+<rect x="544" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 21 Sep 2025</title></rect>
+<rect x="544" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 22 Sep 2025</title></rect>
+<rect x="544" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-23</title></rect>
+<rect x="544" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 24 Sep 2025</title></rect>
+<rect x="544" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-25</title></rect>
+<rect x="544" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-26</title></rect>
+<rect x="544" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-27</title></rect>
+<rect x="558" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 28 Sep 2025</title></rect>
+<rect x="558" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 29 Sep 2025</title></rect>
+<rect x="558" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-09-30</title></rect>
+<rect x="558" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Oct 2025</title></rect>
+<rect x="558" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 02 Oct 2025</title></rect>
+<rect x="558" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-10-03</title></rect>
+<rect x="558" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-10-04</title></rect>
+<rect x="572" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Oct 2025</title></rect>
+<rect x="572" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 Oct 2025</title></rect>
+<rect x="572" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 07 Oct 2025</title></rect>
+<rect x="572" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 08 Oct 2025</title></rect>
+<rect x="572" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 09 Oct 2025</title></rect>
+<rect x="572" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-10-10</title></rect>
+<rect x="572" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-10-11</title></rect>
+<rect x="586" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 12 Oct 2025</title></rect>
+<rect x="586" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 13 Oct 2025</title></rect>
+<rect x="586" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Oct 2025</title></rect>
+<rect x="586" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 15 Oct 2025</title></rect>
+<rect x="586" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 Oct 2025</title></rect>
+<rect x="586" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-10-17</title></rect>
+<rect x="586" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-10-18</title></rect>
+<rect x="600" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 19 Oct 2025</title></rect>
+<rect x="600" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Oct 2025</title></rect>
+<rect x="600" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-10-21</title></rect>
+<rect x="600" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 22 Oct 2025</title></rect>
+<rect x="600" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 23 Oct 2025</title></rect>
+<rect x="600" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-10-24</title></rect>
+<rect x="600" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Oct 2025</title></rect>
+<rect x="614" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Oct 2025</title></rect>
+<rect x="614" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 27 Oct 2025</title></rect>
+<rect x="614" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-10-28</title></rect>
+<rect x="614" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-10-29</title></rect>
+<rect x="614" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-10-30</title></rect>
+<rect x="614" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-10-31</title></rect>
+<rect x="614" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-01</title></rect>
+<rect x="628" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 02 Nov 2025</title></rect>
+<rect x="628" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 03 Nov 2025</title></rect>
+<rect x="628" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 Nov 2025</title></rect>
+<rect x="628" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 Nov 2025</title></rect>
+<rect x="628" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-06</title></rect>
+<rect x="628" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-07</title></rect>
+<rect x="628" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-08</title></rect>
+<rect x="642" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 09 Nov 2025</title></rect>
+<rect x="642" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 10 Nov 2025</title></rect>
+<rect x="642" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 Nov 2025</title></rect>
+<rect x="642" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 12 Nov 2025</title></rect>
+<rect x="642" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-13</title></rect>
+<rect x="642" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-14</title></rect>
+<rect x="642" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-15</title></rect>
+<rect x="656" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 Nov 2025</title></rect>
+<rect x="656" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Nov 2025</title></rect>
+<rect x="656" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 18 Nov 2025</title></rect>
+<rect x="656" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 19 Nov 2025</title></rect>
+<rect x="656" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-20</title></rect>
+<rect x="656" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-21</title></rect>
+<rect x="656" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-22</title></rect>
+<rect x="670" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-23</title></rect>
+<rect x="670" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-24</title></rect>
+<rect x="670" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Nov 2025</title></rect>
+<rect x="670" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-26</title></rect>
+<rect x="670" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>2 films watched on 27 Nov 2025</title></rect>
+<rect x="670" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-28</title></rect>
+<rect x="670" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-29</title></rect>
+<rect x="684" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-11-30</title></rect>
+<rect x="684" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Dec 2025</title></rect>
+<rect x="684" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-02</title></rect>
+<rect x="684" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-03</title></rect>
+<rect x="684" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-04</title></rect>
+<rect x="684" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-05</title></rect>
+<rect x="684" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-06</title></rect>
+<rect x="698" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-07</title></rect>
+<rect x="698" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 08 Dec 2025</title></rect>
+<rect x="698" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-09</title></rect>
+<rect x="698" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 10 Dec 2025</title></rect>
+<rect x="698" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-11</title></rect>
+<rect x="698" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-12</title></rect>
+<rect x="698" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-13</title></rect>
+<rect x="712" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-14</title></rect>
+<rect x="712" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 15 Dec 2025</title></rect>
+<rect x="712" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-16</title></rect>
+<rect x="712" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Dec 2025</title></rect>
+<rect x="712" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-18</title></rect>
+<rect x="712" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-19</title></rect>
+<rect x="712" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-20</title></rect>
+<rect x="726" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-21</title></rect>
+<rect x="726" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 22 Dec 2025</title></rect>
+<rect x="726" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-23</title></rect>
+<rect x="726" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-24</title></rect>
+<rect x="726" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-25</title></rect>
+<rect x="726" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-26</title></rect>
+<rect x="726" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 27 Dec 2025</title></rect>
+<rect x="740" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 28 Dec 2025</title></rect>
+<rect x="740" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 29 Dec 2025</title></rect>
+<rect x="740" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 30 Dec 2025</title></rect>
+<rect x="740" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2025-12-31</title></rect>
+</svg>
+</div>
+<div class="year"><div class="year-label">2024</div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Films watched per day in 2024" width="763" height="122" viewBox="0 0 763 122">
+<rect width="100%" height="100%" fill="#1f2430"/>
+<text x="12" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Jan</text>
+<text x="68" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Feb</text>
+<text x="124" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Mar</text>
+<text x="194" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Apr</text>
+<text x="250" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">May</text>
+<text x="306" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Jun</text>
+<text x="376" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Jul</text>
+<text x="432" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Aug</text>
+<text x="502" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Sep</text>
+<text x="558" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Oct</text>
+<text x="614" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Nov</text>
+<text x="684" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Dec</text>
+<text x="740" y="8" font-family="sans-serif" font-size="11" fill="#9aa3b2">Jan</text>
+<text x="8" y="21" font-family="sans-serif" font-size="10" text-anchor="end" fill="#9aa3b2">S</text>
+<text x="8" y="49" font-family="sans-serif" font-size="10" text-anchor="end" fill="#9aa3b2">T</text>
+<text x="8" y="77" font-family="sans-serif" font-size="10" text-anchor="end" fill="#9aa3b2">T</text>
+<text x="8" y="105" font-family="sans-serif" font-size="10" text-anchor="end" fill="#9aa3b2">S</text>
+<rect x="12" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-01</title></rect>
+<rect x="12" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-02</title></rect>
+<rect x="12" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-03</title></rect>
+<rect x="12" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-04</title></rect>
+<rect x="12" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-05</title></rect>
+<rect x="12" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-06</title></rect>
+<rect x="26" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-07</title></rect>
+<rect x="26" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-08</title></rect>
+<rect x="26" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-09</title></rect>
+<rect x="26" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-10</title></rect>
+<rect x="26" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-11</title></rect>
+<rect x="26" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-12</title></rect>
+<rect x="26" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-13</title></rect>
+<rect x="40" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-14</title></rect>
+<rect x="40" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-15</title></rect>
+<rect x="40" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-16</title></rect>
+<rect x="40" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Jan 2024</title></rect>
+<rect x="40" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-18</title></rect>
+<rect x="40" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-19</title></rect>
+<rect x="40" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-20</title></rect>
+<rect x="54" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-21</title></rect>
+<rect x="54" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 22 Jan 2024</title></rect>
+<rect x="54" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-23</title></rect>
+<rect x="54" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-24</title></rect>
+<rect x="54" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-25</title></rect>
+<rect x="54" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-26</title></rect>
+<rect x="54" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-27</title></rect>
+<rect x="68" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-28</title></rect>
+<rect x="68" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 29 Jan 2024</title></rect>
+<rect x="68" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 30 Jan 2024</title></rect>
+<rect x="68" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-01-31</title></rect>
+<rect x="68" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-01</title></rect>
+<rect x="68" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-02</title></rect>
+<rect x="68" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-03</title></rect>
+<rect x="82" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-04</title></rect>
+<rect x="82" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-05</title></rect>
+<rect x="82" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-06</title></rect>
+<rect x="82" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-07</title></rect>
+<rect x="82" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-08</title></rect>
+<rect x="82" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-09</title></rect>
+<rect x="82" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-10</title></rect>
+<rect x="96" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-11</title></rect>
+<rect x="96" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-12</title></rect>
+<rect x="96" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-13</title></rect>
+<rect x="96" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-14</title></rect>
+<rect x="96" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-15</title></rect>
+<rect x="96" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-16</title></rect>
+<rect x="96" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-17</title></rect>
+<rect x="110" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-18</title></rect>
+<rect x="110" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-19</title></rect>
+<rect x="110" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-20</title></rect>
+<rect x="110" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-21</title></rect>
+<rect x="110" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-22</title></rect>
+<rect x="110" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-23</title></rect>
+<rect x="110" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-24</title></rect>
+<rect x="124" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-25</title></rect>
+<rect x="124" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-26</title></rect>
+<rect x="124" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-27</title></rect>
+<rect x="124" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-28</title></rect>
+<rect x="124" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-02-29</title></rect>
+<rect x="124" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-01</title></rect>
+<rect x="124" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-02</title></rect>
+<rect x="138" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 03 Mar 2024</title></rect>
+<rect x="138" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-04</title></rect>
+<rect x="138" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-05</title></rect>
+<rect x="138" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-06</title></rect>
+<rect x="138" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-07</title></rect>
+<rect x="138" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-08</title></rect>
+<rect x="138" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-09</title></rect>
+<rect x="152" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-10</title></rect>
+<rect x="152" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-11</title></rect>
+<rect x="152" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-12</title></rect>
+<rect x="152" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-13</title></rect>
+<rect x="152" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-14</title></rect>
+<rect x="152" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-15</title></rect>
+<rect x="152" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-16</title></rect>
+<rect x="166" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Mar 2024</title></rect>
+<rect x="166" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-18</title></rect>
+<rect x="166" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-19</title></rect>
+<rect x="166" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-20</title></rect>
+<rect x="166" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 21 Mar 2024</title></rect>
+<rect x="166" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 22 Mar 2024</title></rect>
+<rect x="166" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-23</title></rect>
+<rect x="180" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 24 Mar 2024</title></rect>
+<rect x="180" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-25</title></rect>
+<rect x="180" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 26 Mar 2024</title></rect>
+<rect x="180" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-27</title></rect>
+<rect x="180" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-28</title></rect>
+<rect x="180" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-29</title></rect>
+<rect x="180" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-30</title></rect>
+<rect x="194" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-03-31</title></rect>
+<rect x="194" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Apr 2024</title></rect>
+<rect x="194" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-02</title></rect>
+<rect x="194" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-03</title></rect>
+<rect x="194" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-04</title></rect>
+<rect x="194" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-05</title></rect>
+<rect x="194" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-06</title></rect>
+<rect x="208" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-07</title></rect>
+<rect x="208" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-08</title></rect>
+<rect x="208" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-09</title></rect>
+<rect x="208" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-10</title></rect>
+<rect x="208" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 Apr 2024</title></rect>
+<rect x="208" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-12</title></rect>
+<rect x="208" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-13</title></rect>
+<rect x="222" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-14</title></rect>
+<rect x="222" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-15</title></rect>
+<rect x="222" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-16</title></rect>
+<rect x="222" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-17</title></rect>
+<rect x="222" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 18 Apr 2024</title></rect>
+<rect x="222" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-19</title></rect>
+<rect x="222" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Apr 2024</title></rect>
+<rect x="236" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 21 Apr 2024</title></rect>
+<rect x="236" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-22</title></rect>
+<rect x="236" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-23</title></rect>
+<rect x="236" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 24 Apr 2024</title></rect>
+<rect x="236" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Apr 2024</title></rect>
+<rect x="236" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-26</title></rect>
+<rect x="236" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-27</title></rect>
+<rect x="250" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 28 Apr 2024</title></rect>
+<rect x="250" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-29</title></rect>
+<rect x="250" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-04-30</title></rect>
+<rect x="250" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-01</title></rect>
+<rect x="250" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 02 May 2024</title></rect>
+<rect x="250" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-03</title></rect>
+<rect x="250" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-04</title></rect>
+<rect x="264" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 05 May 2024</title></rect>
+<rect x="264" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-06</title></rect>
+<rect x="264" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-07</title></rect>
+<rect x="264" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 08 May 2024</title></rect>
+<rect x="264" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 09 May 2024</title></rect>
+<rect x="264" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-10</title></rect>
+<rect x="264" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-11</title></rect>
+<rect x="278" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-12</title></rect>
+<rect x="278" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-13</title></rect>
+<rect x="278" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 May 2024</title></rect>
+<rect x="278" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-15</title></rect>
+<rect x="278" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 May 2024</title></rect>
+<rect x="278" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-17</title></rect>
+<rect x="278" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-18</title></rect>
+<rect x="292" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-19</title></rect>
+<rect x="292" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-20</title></rect>
+<rect x="292" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-21</title></rect>
+<rect x="292" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-22</title></rect>
+<rect x="292" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 23 May 2024</title></rect>
+<rect x="292" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-24</title></rect>
+<rect x="292" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-25</title></rect>
+<rect x="306" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-26</title></rect>
+<rect x="306" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-27</title></rect>
+<rect x="306" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-28</title></rect>
+<rect x="306" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-29</title></rect>
+<rect x="306" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 30 May 2024</title></rect>
+<rect x="306" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-05-31</title></rect>
+<rect x="306" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-01</title></rect>
+<rect x="320" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-02</title></rect>
+<rect x="320" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-03</title></rect>
+<rect x="320" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-04</title></rect>
+<rect x="320" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-05</title></rect>
+<rect x="320" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 Jun 2024</title></rect>
+<rect x="320" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-07</title></rect>
+<rect x="320" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-08</title></rect>
+<rect x="334" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-09</title></rect>
+<rect x="334" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-10</title></rect>
+<rect x="334" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-11</title></rect>
+<rect x="334" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-12</title></rect>
+<rect x="334" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 13 Jun 2024</title></rect>
+<rect x="334" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-14</title></rect>
+<rect x="334" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-15</title></rect>
+<rect x="348" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-16</title></rect>
+<rect x="348" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-17</title></rect>
+<rect x="348" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-18</title></rect>
+<rect x="348" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-19</title></rect>
+<rect x="348" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Jun 2024</title></rect>
+<rect x="348" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-21</title></rect>
+<rect x="348" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-22</title></rect>
+<rect x="362" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-23</title></rect>
+<rect x="362" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-24</title></rect>
+<rect x="362" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-25</title></rect>
+<rect x="362" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-26</title></rect>
+<rect x="362" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 27 Jun 2024</title></rect>
+<rect x="362" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-28</title></rect>
+<rect x="362" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-29</title></rect>
+<rect x="376" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-06-30</title></rect>
+<rect x="376" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-01</title></rect>
+<rect x="376" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-02</title></rect>
+<rect x="376" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-03</title></rect>
+<rect x="376" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 Jul 2024</title></rect>
+<rect x="376" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-05</title></rect>
+<rect x="376" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-06</title></rect>
+<rect x="390" y="12" width="11" height="11" rx="2.5" fill="#40c463"><title>2 films watched on 07 Jul 2024</title></rect>
+<rect x="390" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 08 Jul 2024</title></rect>
+<rect x="390" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 09 Jul 2024</title></rect>
+<rect x="390" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-10</title></rect>
+<rect x="390" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-11</title></rect>
+<rect x="390" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-12</title></rect>
+<rect x="390" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-13</title></rect>
+<rect x="404" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Jul 2024</title></rect>
+<rect x="404" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-15</title></rect>
+<rect x="404" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 16 Jul 2024</title></rect>
+<rect x="404" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-17</title></rect>
+<rect x="404" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-18</title></rect>
+<rect x="404" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-19</title></rect>
+<rect x="404" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Jul 2024</title></rect>
+<rect x="418" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 21 Jul 2024</title></rect>
+<rect x="418" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-22</title></rect>
+<rect x="418" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 23 Jul 2024</title></rect>
+<rect x="418" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-24</title></rect>
+<rect x="418" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Jul 2024</title></rect>
+<rect x="418" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-26</title></rect>
+<rect x="418" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-27</title></rect>
+<rect x="432" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 28 Jul 2024</title></rect>
+<rect x="432" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-29</title></rect>
+<rect x="432" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 30 Jul 2024</title></rect>
+<rect x="432" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-07-31</title></rect>
+<rect x="432" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-01</title></rect>
+<rect x="432" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-02</title></rect>
+<rect x="432" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-03</title></rect>
+<rect x="446" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 04 Aug 2024</title></rect>
+<rect x="446" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-05</title></rect>
+<rect x="446" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 06 Aug 2024</title></rect>
+<rect x="446" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 07 Aug 2024</title></rect>
+<rect x="446" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-08</title></rect>
+<rect x="446" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-09</title></rect>
+<rect x="446" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 10 Aug 2024</title></rect>
+<rect x="460" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 11 Aug 2024</title></rect>
+<rect x="460" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-12</title></rect>
+<rect x="460" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 13 Aug 2024</title></rect>
+<rect x="460" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-14</title></rect>
+<rect x="460" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 15 Aug 2024</title></rect>
+<rect x="460" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-16</title></rect>
+<rect x="460" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-17</title></rect>
+<rect x="474" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 18 Aug 2024</title></rect>
+<rect x="474" y="26" width="11" height="11" rx="2.5" fill="#40c463"><title>2 films watched on 19 Aug 2024</title></rect>
+<rect x="474" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Aug 2024</title></rect>
+<rect x="474" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-21</title></rect>
+<rect x="474" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-22</title></rect>
+<rect x="474" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-23</title></rect>
+<rect x="474" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-24</title></rect>
+<rect x="488" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Aug 2024</title></rect>
+<rect x="488" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-26</title></rect>
+<rect x="488" y="40" width="11" height="11" rx="2.5" fill="#40c463"><title>2 films watched on 27 Aug 2024</title></rect>
+<rect x="488" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-28</title></rect>
+<rect x="488" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-29</title></rect>
+<rect x="488" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-30</title></rect>
+<rect x="488" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-08-31</title></rect>
+<rect x="502" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Sep 2024</title></rect>
+<rect x="502" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 02 Sep 2024</title></rect>
+<rect x="502" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 03 Sep 2024</title></rect>
+<rect x="502" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-04</title></rect>
+<rect x="502" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-05</title></rect>
+<rect x="502" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-06</title></rect>
+<rect x="502" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-07</title></rect>
+<rect x="516" y="12" width="11" height="11" rx="2.5" fill="#40c463"><title>2 films watched on 08 Sep 2024</title></rect>
+<rect x="516" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 09 Sep 2024</title></rect>
+<rect x="516" y="40" width="11" height="11" rx="2.5" fill="#40c463"><title>2 films watched on 10 Sep 2024</title></rect>
+<rect x="516" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-11</title></rect>
+<rect x="516" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-12</title></rect>
+<rect x="516" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-13</title></rect>
+<rect x="516" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Sep 2024</title></rect>
+<rect x="530" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 15 Sep 2024</title></rect>
+<rect x="530" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-16</title></rect>
+<rect x="530" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Sep 2024</title></rect>
+<rect x="530" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-18</title></rect>
+<rect x="530" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-19</title></rect>
+<rect x="530" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-20</title></rect>
+<rect x="530" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-21</title></rect>
+<rect x="544" y="12" width="11" height="11" rx="2.5" fill="#40c463"><title>2 films watched on 22 Sep 2024</title></rect>
+<rect x="544" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-23</title></rect>
+<rect x="544" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 24 Sep 2024</title></rect>
+<rect x="544" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-25</title></rect>
+<rect x="544" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-26</title></rect>
+<rect x="544" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-27</title></rect>
+<rect x="544" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-28</title></rect>
+<rect x="558" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 29 Sep 2024</title></rect>
+<rect x="558" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-09-30</title></rect>
+<rect x="558" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Oct 2024</title></rect>
+<rect x="558" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-02</title></rect>
+<rect x="558" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-03</title></rect>
+<rect x="558" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-04</title></rect>
+<rect x="558" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-05</title></rect>
+<rect x="572" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-06</title></rect>
+<rect x="572" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-07</title></rect>
+<rect x="572" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 08 Oct 2024</title></rect>
+<rect x="572" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-09</title></rect>
+<rect x="572" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-10</title></rect>
+<rect x="572" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-11</title></rect>
+<rect x="572" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-12</title></rect>
+<rect x="586" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-13</title></rect>
+<rect x="586" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-14</title></rect>
+<rect x="586" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-15</title></rect>
+<rect x="586" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-16</title></rect>
+<rect x="586" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Oct 2024</title></rect>
+<rect x="586" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-18</title></rect>
+<rect x="586" y="96" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 19 Oct 2024</title></rect>
+<rect x="600" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-20</title></rect>
+<rect x="600" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-21</title></rect>
+<rect x="600" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-22</title></rect>
+<rect x="600" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-23</title></rect>
+<rect x="600" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-24</title></rect>
+<rect x="600" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-25</title></rect>
+<rect x="600" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-26</title></rect>
+<rect x="614" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-27</title></rect>
+<rect x="614" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-28</title></rect>
+<rect x="614" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-29</title></rect>
+<rect x="614" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-30</title></rect>
+<rect x="614" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-10-31</title></rect>
+<rect x="614" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Nov 2024</title></rect>
+<rect x="614" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-02</title></rect>
+<rect x="628" y="12" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-03</title></rect>
+<rect x="628" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-04</title></rect>
+<rect x="628" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-05</title></rect>
+<rect x="628" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-06</title></rect>
+<rect x="628" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-07</title></rect>
+<rect x="628" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-08</title></rect>
+<rect x="628" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-09</title></rect>
+<rect x="642" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 10 Nov 2024</title></rect>
+<rect x="642" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-11</title></rect>
+<rect x="642" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-12</title></rect>
+<rect x="642" y="54" width="11" height="11" rx="2.5" fill="#40c463"><title>2 films watched on 13 Nov 2024</title></rect>
+<rect x="642" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 14 Nov 2024</title></rect>
+<rect x="642" y="82" width="11" height="11" rx="2.5" fill="#40c463"><title>2 films watched on 15 Nov 2024</title></rect>
+<rect x="642" y="96" width="11" height="11" rx="2.5" fill="#40c463"><title>2 films watched on 16 Nov 2024</title></rect>
+<rect x="656" y="12" width="11" height="11" rx="2.5" fill="#40c463"><title>2 films watched on 17 Nov 2024</title></rect>
+<rect x="656" y="26" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 18 Nov 2024</title></rect>
+<rect x="656" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-19</title></rect>
+<rect x="656" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 20 Nov 2024</title></rect>
+<rect x="656" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-21</title></rect>
+<rect x="656" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-22</title></rect>
+<rect x="656" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-23</title></rect>
+<rect x="670" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 24 Nov 2024</title></rect>
+<rect x="670" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-25</title></rect>
+<rect x="670" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-26</title></rect>
+<rect x="670" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-27</title></rect>
+<rect x="670" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-28</title></rect>
+<rect x="670" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-29</title></rect>
+<rect x="670" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-11-30</title></rect>
+<rect x="684" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 01 Dec 2024</title></rect>
+<rect x="684" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-02</title></rect>
+<rect x="684" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-03</title></rect>
+<rect x="684" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-04</title></rect>
+<rect x="684" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-05</title></rect>
+<rect x="684" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-06</title></rect>
+<rect x="684" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-07</title></rect>
+<rect x="698" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 08 Dec 2024</title></rect>
+<rect x="698" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-09</title></rect>
+<rect x="698" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 10 Dec 2024</title></rect>
+<rect x="698" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-11</title></rect>
+<rect x="698" y="68" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 12 Dec 2024</title></rect>
+<rect x="698" y="82" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 13 Dec 2024</title></rect>
+<rect x="698" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-14</title></rect>
+<rect x="712" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 15 Dec 2024</title></rect>
+<rect x="712" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-16</title></rect>
+<rect x="712" y="40" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 17 Dec 2024</title></rect>
+<rect x="712" y="54" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-18</title></rect>
+<rect x="712" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-19</title></rect>
+<rect x="712" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-20</title></rect>
+<rect x="712" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-21</title></rect>
+<rect x="726" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 22 Dec 2024</title></rect>
+<rect x="726" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-23</title></rect>
+<rect x="726" y="40" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-24</title></rect>
+<rect x="726" y="54" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 25 Dec 2024</title></rect>
+<rect x="726" y="68" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-26</title></rect>
+<rect x="726" y="82" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-27</title></rect>
+<rect x="726" y="96" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-28</title></rect>
+<rect x="740" y="12" width="11" height="11" rx="2.5" fill="#9be9a8"><title>1 film watched on 29 Dec 2024</title></rect>
+<rect x="740" y="26" width="11" height="11" rx="2.5" fill="#2c3240"><title>2024-12-30</title></rect>
+<rect x="740" y="40" width="11" height="11" rx="2.5" fill="#30a14e"><title>4 films watched on 31 Dec 2024</title></rect>
+</svg>
+</div></div>
+
+<h2>Monthly activity <small>(films per month)</small></h2>
+<div class="panel"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" role="img" aria-label="Films watched per month, 2024-01 to 2026-12">
+<line x1="44" y1="198.0" x2="982" y2="198.0" stroke="#252b38" stroke-width="1"/>
+<text x="36" y="201.0" font-size="10" fill="#9aa3b2" text-anchor="end">0</text>
+<line x1="44" y1="144.5" x2="982" y2="144.5" stroke="#252b38" stroke-width="1"/>
+<text x="36" y="147.5" font-size="10" fill="#9aa3b2" text-anchor="end">20</text>
+<line x1="44" y1="90.9" x2="982" y2="90.9" stroke="#252b38" stroke-width="1"/>
+<text x="36" y="93.9" font-size="10" fill="#9aa3b2" text-anchor="end">40</text>
+<line x1="44" y1="37.4" x2="982" y2="37.4" stroke="#252b38" stroke-width="1"/>
+<text x="36" y="40.4" font-size="10" fill="#9aa3b2" text-anchor="end">60</text>
+<line x1="44" y1="198.0" x2="982" y2="198.0" stroke="#3a4150" stroke-width="1"/>
+<text x="44.0" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Jan 2024</text>
+<text x="97.6" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Mar</text>
+<text x="151.2" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">May</text>
+<text x="204.8" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Jul</text>
+<text x="258.4" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Sep</text>
+<text x="312.0" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Nov</text>
+<text x="365.6" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Jan 2025</text>
+<text x="419.2" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Mar</text>
+<text x="472.8" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">May</text>
+<text x="526.4" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Jul</text>
+<text x="580.0" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Sep</text>
+<text x="633.6" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Nov</text>
+<text x="687.2" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Jan 2026</text>
+<text x="740.8" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Mar</text>
+<text x="794.4" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">May</text>
+<text x="848.0" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Jul</text>
+<text x="901.6" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Sep</text>
+<text x="955.2" y="218" font-size="10" fill="#9aa3b2" text-anchor="middle">Nov</text>
+<polyline points="44.0,187.3 70.8,198.0 97.6,181.9 124.4,176.6 151.2,176.6 178.0,187.3 204.8,163.2 231.6,160.5 258.4,157.9 285.2,187.3 312.0,160.5 338.8,160.5 365.6,163.2 392.4,195.3 419.2,165.9 446.0,176.6 472.8,173.9 499.6,104.3 526.4,155.2 553.2,149.8 580.0,160.5 606.8,147.1 633.6,147.1 660.4,171.2 687.2,80.2 714.0,168.6 740.8,112.4 767.6,120.4 794.4,109.7 821.2,93.6 848.0,115.0 874.8,104.3 901.6,16.0 928.4,85.6 955.2,58.8 982.0,72.2" fill="none" stroke="#7ee08e" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="44.0" cy="187.3" r="3" fill="#7ee08e"><title>January 2024: 4 films watched</title></circle>
+<circle cx="97.6" cy="181.9" r="3" fill="#7ee08e"><title>March 2024: 6 films watched</title></circle>
+<circle cx="124.4" cy="176.6" r="3" fill="#7ee08e"><title>April 2024: 8 films watched</title></circle>
+<circle cx="151.2" cy="176.6" r="3" fill="#7ee08e"><title>May 2024: 8 films watched</title></circle>
+<circle cx="178.0" cy="187.3" r="3" fill="#7ee08e"><title>June 2024: 4 films watched</title></circle>
+<circle cx="204.8" cy="163.2" r="3" fill="#7ee08e"><title>July 2024: 13 films watched</title></circle>
+<circle cx="231.6" cy="160.5" r="3" fill="#7ee08e"><title>August 2024: 14 films watched</title></circle>
+<circle cx="258.4" cy="157.9" r="3" fill="#7ee08e"><title>September 2024: 15 films watched</title></circle>
+<circle cx="285.2" cy="187.3" r="3" fill="#7ee08e"><title>October 2024: 4 films watched</title></circle>
+<circle cx="312.0" cy="160.5" r="3" fill="#7ee08e"><title>November 2024: 14 films watched</title></circle>
+<circle cx="338.8" cy="160.5" r="3" fill="#7ee08e"><title>December 2024: 14 films watched</title></circle>
+<circle cx="365.6" cy="163.2" r="3" fill="#7ee08e"><title>January 2025: 13 films watched</title></circle>
+<circle cx="392.4" cy="195.3" r="3" fill="#7ee08e"><title>February 2025: 1 film watched</title></circle>
+<circle cx="419.2" cy="165.9" r="3" fill="#7ee08e"><title>March 2025: 12 films watched</title></circle>
+<circle cx="446.0" cy="176.6" r="3" fill="#7ee08e"><title>April 2025: 8 films watched</title></circle>
+<circle cx="472.8" cy="173.9" r="3" fill="#7ee08e"><title>May 2025: 9 films watched</title></circle>
+<circle cx="499.6" cy="104.3" r="3" fill="#7ee08e"><title>June 2025: 35 films watched</title></circle>
+<circle cx="526.4" cy="155.2" r="3" fill="#7ee08e"><title>July 2025: 16 films watched</title></circle>
+<circle cx="553.2" cy="149.8" r="3" fill="#7ee08e"><title>August 2025: 18 films watched</title></circle>
+<circle cx="580.0" cy="160.5" r="3" fill="#7ee08e"><title>September 2025: 14 films watched</title></circle>
+<circle cx="606.8" cy="147.1" r="3" fill="#7ee08e"><title>October 2025: 19 films watched</title></circle>
+<circle cx="633.6" cy="147.1" r="3" fill="#7ee08e"><title>November 2025: 19 films watched</title></circle>
+<circle cx="660.4" cy="171.2" r="3" fill="#7ee08e"><title>December 2025: 10 films watched</title></circle>
+<circle cx="687.2" cy="80.2" r="3" fill="#7ee08e"><title>January 2026: 44 films watched</title></circle>
+<circle cx="714.0" cy="168.6" r="3" fill="#7ee08e"><title>February 2026: 11 films watched</title></circle>
+<circle cx="740.8" cy="112.4" r="3" fill="#7ee08e"><title>March 2026: 32 films watched</title></circle>
+<circle cx="767.6" cy="120.4" r="3" fill="#7ee08e"><title>April 2026: 29 films watched</title></circle>
+<circle cx="794.4" cy="109.7" r="3" fill="#7ee08e"><title>May 2026: 33 films watched</title></circle>
+<circle cx="821.2" cy="93.6" r="3" fill="#7ee08e"><title>June 2026: 39 films watched</title></circle>
+<circle cx="848.0" cy="115.0" r="3" fill="#7ee08e"><title>July 2026: 31 films watched</title></circle>
+<circle cx="874.8" cy="104.3" r="3" fill="#7ee08e"><title>August 2026: 35 films watched</title></circle>
+<circle cx="901.6" cy="16.0" r="3" fill="#7ee08e"><title>September 2026: 68 films watched</title></circle>
+<circle cx="928.4" cy="85.6" r="3" fill="#7ee08e"><title>October 2026: 42 films watched</title></circle>
+<circle cx="955.2" cy="58.8" r="3" fill="#7ee08e"><title>November 2026: 52 films watched</title></circle>
+<circle cx="982.0" cy="72.2" r="3" fill="#7ee08e"><title>December 2026: 47 films watched</title></circle>
+</svg>
+</div>
+
+<h2>Most-used tags</h2>
+<div class="panel"><div class="tags"><div class="tag"><span class="tag-name">schauburg</span><span class='tag-bar'><span class='tag-fill' style='width:100%'></span></span><span class='tag-count'>344</span></div>
+<div class="tag"><span class="tag-name">cinema26</span><span class='tag-bar'><span class='tag-fill' style='width:61%'></span></span><span class='tag-count'>209</span></div>
+<div class="tag"><span class="tag-name">original sound</span><span class='tag-bar'><span class='tag-fill' style='width:52%'></span></span><span class='tag-count'>180</span></div>
+<div class="tag"><span class="tag-name">cinema</span><span class='tag-bar'><span class='tag-fill' style='width:35%'></span></span><span class='tag-count'>119</span></div>
+<div class="tag"><span class="tag-name">sneak</span><span class='tag-bar'><span class='tag-fill' style='width:20%'></span></span><span class='tag-count'>70</span></div>
+<div class="tag"><span class="tag-name">ov sneak</span><span class='tag-bar'><span class='tag-fill' style='width:19%'></span></span><span class='tag-count'>66</span></div>
+<div class="tag"><span class="tag-name">blu-ray</span><span class='tag-bar'><span class='tag-fill' style='width:17%'></span></span><span class='tag-count'>57</span></div>
+<div class="tag"><span class="tag-name">fantasy filmfest</span><span class='tag-bar'><span class='tag-fill' style='width:14%'></span></span><span class='tag-count'>49</span></div>
+<div class="tag"><span class="tag-name">schauburg saal</span><span class='tag-bar'><span class='tag-fill' style='width:14%'></span></span><span class='tag-count'>48</span></div>
+<div class="tag"><span class="tag-name">german dub</span><span class='tag-bar'><span class='tag-fill' style='width:14%'></span></span><span class='tag-count'>47</span></div>
+<div class="tag"><span class="tag-name">berlin</span><span class='tag-bar'><span class='tag-fill' style='width:13%'></span></span><span class='tag-count'>46</span></div>
+<div class="tag"><span class="tag-name">zoo palast</span><span class='tag-bar'><span class='tag-fill' style='width:13%'></span></span><span class='tag-count'>44</span></div></div></div>
+
+<h2>Favorites <small>(watched 3+ times)</small></h2>
+<div class="panel"><div class="favorites"><div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg' alt='Poster for Wildwood' loading='lazy'></div><div class='fname'>Wildwood <span class='fwatch-n'>(13)</span></div><div class='fwatched'>Watched on 28 Oct 2026, 31 Oct 2026, 06 Nov 2026, 13 Nov 2026, 14 Nov 2026, 20 Nov 2026, 21 Nov 2026, 25 Nov 2026, 26 Nov 2026, 12 Dec 2026, 13 Dec 2026, 17 Dec 2026, 20 Dec 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg' alt='Poster for Dune' loading='lazy'></div><div class='fname'>Dune <span class='fwatch-n'>(3)</span></div><div class='fwatched'>Watched on 21 Mar 2024, 18 May 2025, 19 Dec 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg' alt='Poster for Dune: Part Three' loading='lazy'></div><div class='fname'>Dune: Part Three <span class='fwatch-n'>(3)</span></div><div class='fwatched'>Watched on 15 Dec 2026, 18 Dec 2026, 19 Dec 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/7Bjd8kfmDSOzpmhySpEhkUyK2oH.jpg' alt='Poster for Die Hard' loading='lazy'></div><div class='fname'>Die Hard <span class='fwatch-n'>(3)</span></div><div class='fwatched'>Watched on 13 Nov 2024, 12 Oct 2025, 12 Dec 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/tvUHVSTJV9ITON3oyHaWp7oaAc8.jpg' alt='Poster for Perfect Days' loading='lazy'></div><div class='fname'>Perfect Days <span class='fwatch-n'>(4)</span></div><div class='fwatched'>Watched on 17 Jan 2024, 29 Jan 2024, 04 Aug 2024, 04 Dec 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/sfQtVlIHljToOwYjhe21KPGzZWK.jpg' alt='Poster for Toy Story 5' loading='lazy'></div><div class='fname'>Toy Story 5 <span class='fwatch-n'>(8)</span></div><div class='fwatched'>Watched on 08 Jul 2026, 25 Jul 2026, 29 Aug 2026, 31 Aug 2026, 20 Sep 2026, 27 Sep 2026, 03 Oct 2026, 25 Oct 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg' alt='Poster for Terminator 2: Judgment Day' loading='lazy'></div><div class='fname'>Terminator 2: Judgment Day <span class='fwatch-n'>(3)</span></div><div class='fwatched'>Watched on 29 Aug 2026, 30 Aug 2026, 11 Oct 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/41XxSsJc5OrulP0m7TrrUeO2hoz.jpg' alt='Poster for Castle in the Sky' loading='lazy'></div><div class='fname'>Castle in the Sky <span class='fwatch-n'>(3)</span></div><div class='fwatched'>Watched on 25 Apr 2024, 12 Mar 2026, 27 Aug 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/jUo8cNmU400WtZiJss45HNXlQ2e.jpg' alt='Poster for Spirited Away' loading='lazy'></div><div class='fname'>Spirited Away <span class='fwatch-n'>(4)</span></div><div class='fwatched'>Watched on 30 Jan 2024, 16 May 2024, 09 Apr 2026, 20 Aug 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/cMYCDADoLKLbB83g4WnJegaZimC.jpg' alt='Poster for Princess Mononoke' loading='lazy'></div><div class='fname'>Princess Mononoke <span class='fwatch-n'>(5)</span></div><div class='fwatched'>Watched on 26 Mar 2024, 09 May 2024, 20 Jun 2024, 12 Feb 2026, 13 Aug 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/zCtL3UBgCoZzd7XTVGhvl6XY75E.jpg' alt='Poster for Ghost in the Shell' loading='lazy'></div><div class='fname'>Ghost in the Shell <span class='fwatch-n'>(3)</span></div><div class='fwatched'>Watched on 11 Mar 2025, 30 Jul 2026, 07 Aug 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/13kOl2v0nD2OLbVSHnHk8GUFEhO.jpg' alt='Poster for Howl's Moving Castle' loading='lazy'></div><div class='fname'>Howl's Moving Castle <span class='fwatch-n'>(3)</span></div><div class='fwatched'>Watched on 23 May 2024, 23 Apr 2026, 09 Jul 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg' alt='Poster for 2001: A Space Odyssey' loading='lazy'></div><div class='fname'>2001: A Space Odyssey <span class='fwatch-n'>(4)</span></div><div class='fwatched'>Watched on 01 Apr 2024, 21 Jul 2024, 15 Feb 2026, 08 Mar 2026</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/5gGxDS8WmrebPlMHexVS8EVehiP.jpg' alt='Poster for A Serious Man' loading='lazy'></div><div class='fname'>A Serious Man <span class='fwatch-n'>(3)</span></div><div class='fwatched'>Watched on 07 Jul 2024, 08 Jul 2024, 24 Nov 2024</div></div>
+<div class='fcard'><div class='fposter'><img src='https://image.tmdb.org/t/p/w185/4GKye5dR4uJyYbcyTveSue1gATD.jpg' alt='Poster for The Boy and the Heron' loading='lazy'></div><div class='fname'>The Boy and the Heron <span class='fwatch-n'>(3)</span></div><div class='fwatched'>Watched on 22 Jan 2024, 04 Jul 2024, 07 Aug 2024</div></div></div></div>
+
+<h2>Sneak / OV-sneak vs. German cinema release <small>(136 entries, on average 21.0 days early)</small></h2>
+<div class="scroll"><table>
+  <thead><tr><th scope="col">Film</th><th scope="col">Year</th><th scope="col">Rating</th><th scope="col">Liked</th>
+  <th scope="col">Watched</th>
+  <th scope="col">Cinema release (DE)</th><th scope="col" class="t-gap">Gap</th><th scope="col">Tags</th></tr></thead>
+  <tbody><tr><td class='t-title'>The American Dream</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'>–</td><td>2026-12-28</td><td>2027-02-04</td><td class='t-gap'><span class='gap gap-ahead'>+38</span></td><td class='t-tags'>sneak, cinema26, schauburg cinema</td></tr>
+<tr><td class='t-title'>Wicker</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'>–</td><td>2026-12-23</td><td>2027-02-11</td><td class='t-gap'><span class='gap gap-ahead'>+50</span></td><td class='t-tags'>cinema26, original sound, ov sneak, schauburg cinema</td></tr>
+<tr><td class='t-title'>Cookery School Schwarz</td><td>2026</td><td class='t-rating'>3.5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-12-21</td><td>2026-12-24</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>cinema26, original sound, sneak, schauburg cinema</td></tr>
+<tr><td class='t-title'>Ink</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'>–</td><td>2026-12-16</td><td>2027-01-14</td><td class='t-gap'><span class='gap gap-ahead'>+29</span></td><td class='t-tags'>cinema26, original sound, ov sneak, schauburg saal</td></tr>
+<tr><td class='t-title'>Coward</td><td>2026</td><td class='t-rating'>3.5</td><td class='t-like'>–</td><td>2026-12-14</td><td>2026-12-31</td><td class='t-gap'><span class='gap gap-ahead'>+17</span></td><td class='t-tags'>cinema26, german dub, sneak, schauburg saal</td></tr>
+<tr><td class='t-title'>Jimpa</td><td>2025</td><td class='t-rating'>3.5</td><td class='t-like'>–</td><td>2026-12-09</td><td>2027-01-14</td><td class='t-gap'><span class='gap gap-ahead'>+36</span></td><td class='t-tags'>cinema26, original sound, ov sneak, schauburg saal</td></tr>
+<tr><td class='t-title'>Women on Trial</td><td>2026</td><td class='t-rating'>3.5</td><td class='t-like'>–</td><td>2026-12-07</td><td>2027-02-25</td><td class='t-gap'><span class='gap gap-ahead'>+80</span></td><td class='t-tags'>cinema26, german dub, sneak, schauburg saal</td></tr>
+<tr><td class='t-title'>Club Kid</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-12-02</td><td>2027-01-28</td><td class='t-gap'><span class='gap gap-ahead'>+57</span></td><td class='t-tags'>cinema26, original sound, ov sneak, schauburg saal</td></tr>
+<tr><td class='t-title'>Tough Luck</td><td>2026</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-11-30</td><td>2027-01-21</td><td class='t-gap'><span class='gap gap-ahead'>+52</span></td><td class='t-tags'>cinema26, german dub, schauburg saal, sneak</td></tr>
+<tr><td class='t-title'>I Play Rocky</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-11-25</td><td>2026-11-26</td><td class='t-gap'><span class='gap gap-ahead'>+1</span></td><td class='t-tags'>cinema26, original sound, ov sneak, schauburg saal</td></tr>
+<tr><td class='t-title'>No Good Men</td><td>2026</td><td class='t-rating'>2.5</td><td class='t-like'>–</td><td>2026-11-23</td><td>2026-12-10</td><td class='t-gap'><span class='gap gap-ahead'>+17</span></td><td class='t-tags'>sneak, cinema26, german dub, schauburg saal</td></tr>
+<tr><td class='t-title'>The Miracle Club</td><td>2023</td><td class='t-rating'>2.5</td><td class='t-like'>–</td><td>2026-11-18</td><td>2026-12-17</td><td class='t-gap'><span class='gap gap-ahead'>+29</span></td><td class='t-tags'>cinema26, original sound, ov sneak, schauburg saal</td></tr>
+<tr><td class='t-title'>The Incomer</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-11-16</td><td>2026-12-10</td><td class='t-gap'><span class='gap gap-ahead'>+24</span></td><td class='t-tags'>cinema26, german dub, sneak, schauburg saal</td></tr>
+<tr><td class='t-title'>The Only Living Pickpocket in New York</td><td>2026</td><td class='t-rating'>3.5</td><td class='t-like'>–</td><td>2026-11-11</td><td>2026-11-19</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>cinema26, original sound, schauburg cinema, ov sneak</td></tr>
+<tr><td class='t-title'>Just an Illusion</td><td>2026</td><td class='t-rating'>3</td><td class='t-like'><span class='like'>♥</span></td><td>2026-11-09</td><td>2026-12-17</td><td class='t-gap'><span class='gap gap-ahead'>+38</span></td><td class='t-tags'>cinema26, german dub, schauburg saal, sneak</td></tr>
+<tr><td class='t-title'>Wild Horse Nine</td><td>2026</td><td class='t-rating'>5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-11-04</td><td>2026-11-12</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>schauburg saal, ov sneak, original sound</td></tr>
+<tr><td class='t-title'>April X</td><td>2025</td><td class='t-rating'>2.5</td><td class='t-like'>–</td><td>2026-11-02</td><td>2026-12-10</td><td class='t-gap'><span class='gap gap-ahead'>+38</span></td><td class='t-tags'>cinema26, sneak, schauburg saal</td></tr>
+<tr><td class='t-title'>Wildwood</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-10-28</td><td>2026-11-05</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>cinema26, original sound, ov sneak, schauburg saal</td></tr>
+<tr><td class='t-title'>Klara and the Sun</td><td>2026</td><td class='t-rating'>5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-10-26</td><td>2026-10-29</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>cinema26, schauburg saal, german dub, sneak</td></tr>
+<tr><td class='t-title'>A Talent for Murder</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-10-21</td><td>2026-11-05</td><td class='t-gap'><span class='gap gap-ahead'>+15</span></td><td class='t-tags'>schauburg, cinema26, original sound, ov sneak</td></tr>
+<tr><td class='t-title'>Agnes &amp; Amir</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'>–</td><td>2026-10-19</td><td>2026-11-19</td><td class='t-gap'><span class='gap gap-ahead'>+31</span></td><td class='t-tags'>schauburg, cinema26, original sound, sneak</td></tr>
+<tr><td class='t-title'>The Thing with Feathers</td><td>2025</td><td class='t-rating'>1</td><td class='t-like'>–</td><td>2026-10-14</td><td>2026-10-15</td><td class='t-gap'><span class='gap gap-ahead'>+1</span></td><td class='t-tags'>schauburg, cinema26, original sound, ov sneak</td></tr>
+<tr><td class='t-title'>The Blood Countess</td><td>2026</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-10-12</td><td>2026-10-29</td><td class='t-gap'><span class='gap gap-ahead'>+17</span></td><td class='t-tags'>schauburg, cinema26, original sound, sneak</td></tr>
+<tr><td class='t-title'>Sense and Sensibility</td><td>2026</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-10-07</td><td>2026-10-15</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>schauburg, cinema26, original sound, ov sneak</td></tr>
+<tr><td class='t-title'>Hope</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-10-05</td><td>2026-10-08</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, cinema26, german dub, sneak</td></tr>
+<tr><td class='t-title'>Bob Trevino Likes It</td><td>2024</td><td class='t-rating'>4</td><td class='t-like'>–</td><td>2026-09-30</td><td>2026-10-22</td><td class='t-gap'><span class='gap gap-ahead'>+22</span></td><td class='t-tags'>cinema26, schauburg, original sound, ov sneak</td></tr>
+<tr><td class='t-title'>Sundays</td><td>2025</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-09-28</td><td>2026-10-29</td><td class='t-gap'><span class='gap gap-ahead'>+31</span></td><td class='t-tags'>schauburg, cinema26, sneak, german dub</td></tr>
+<tr><td class='t-title'>How Can I Help</td><td>2026</td><td class='t-rating'>2</td><td class='t-like'>–</td><td>2026-09-21</td><td>2026-10-01</td><td class='t-gap'><span class='gap gap-ahead'>+10</span></td><td class='t-tags'>cinema26, schauburg, sneak, original sound</td></tr>
+<tr><td class='t-title'>Pressure</td><td>2026</td><td class='t-rating'>3.5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-09-16</td><td>2026-09-17</td><td class='t-gap'><span class='gap gap-ahead'>+1</span></td><td class='t-tags'>schauburg, cinema26, original sound, ov sneak</td></tr>
+<tr><td class='t-title'>Chopin, a Sonata in Paris</td><td>2025</td><td class='t-rating'>3.5</td><td class='t-like'>–</td><td>2026-09-14</td><td>2026-10-22</td><td class='t-gap'><span class='gap gap-ahead'>+38</span></td><td class='t-tags'>cinema26, schauburg, sneak</td></tr>
+<tr><td class='t-title'>Bad Apples</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-08-26</td><td>2026-09-10</td><td class='t-gap'><span class='gap gap-ahead'>+15</span></td><td class='t-tags'>schauburg, cinema, cinema26, ov sneak, original sound</td></tr>
+<tr><td class='t-title'>Adam's Eight</td><td>2026</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-08-24</td><td>2026-09-17</td><td class='t-gap'><span class='gap gap-ahead'>+24</span></td><td class='t-tags'>schauburg, cinema, cinema26, sneak, original sound</td></tr>
+<tr><td class='t-title'>Christy</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-08-19</td><td>2026-09-03</td><td class='t-gap'><span class='gap gap-ahead'>+15</span></td><td class='t-tags'>schauburg, cinema, ov sneak, original sound</td></tr>
+<tr><td class='t-title'>Prosecution</td><td>2026</td><td class='t-rating'>2.5</td><td class='t-like'>–</td><td>2026-08-17</td><td>2026-08-27</td><td class='t-gap'><span class='gap gap-ahead'>+10</span></td><td class='t-tags'>schauburg, sneak, original sound, cinema26</td></tr>
+<tr><td class='t-title'>One Night Only</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-08-12</td><td>2026-08-27</td><td class='t-gap'><span class='gap gap-ahead'>+15</span></td><td class='t-tags'>schauburg, cinema, ov sneak, original sound</td></tr>
+<tr><td class='t-title'>A Stroll to Syracuse</td><td>2026</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-08-10</td><td>2026-08-20</td><td class='t-gap'><span class='gap gap-ahead'>+10</span></td><td class='t-tags'>schauburg, cinema, sneak, original sound</td></tr>
+<tr><td class='t-title'>LifeHack</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-08-05</td><td>2026-09-10</td><td class='t-gap'><span class='gap gap-ahead'>+36</span></td><td class='t-tags'>ov sneak, schauburg cinema, cinema26</td></tr>
+<tr><td class='t-title'>Let It Rain</td><td>2025</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-08-03</td><td>2026-08-13</td><td class='t-gap'><span class='gap gap-ahead'>+10</span></td><td class='t-tags'>schauburg, cinema, sneak, german dub</td></tr>
+<tr><td class='t-title'>You, Me &amp; Tuscany</td><td>2026</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-07-29</td><td>2026-08-06</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>schauburg, cinema, ov sneak</td></tr>
+<tr><td class='t-title'>Bitter Christmas</td><td>2026</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-07-27</td><td>2026-07-30</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, cinema, sneak, german dub</td></tr>
+<tr><td class='t-title'>Sunny Dancer</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-07-22</td><td>2026-08-13</td><td class='t-gap'><span class='gap gap-ahead'>+22</span></td><td class='t-tags'>schauburg, cinema, ov sneak</td></tr>
+<tr><td class='t-title'>H Is for Hawk</td><td>2025</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-07-20</td><td>2026-07-23</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, sneak, german dub, cinema26</td></tr>
+<tr><td class='t-title'>The Invite</td><td>2026</td><td class='t-rating'>2.5</td><td class='t-like'>–</td><td>2026-07-15</td><td>2026-07-30</td><td class='t-gap'><span class='gap gap-ahead'>+15</span></td><td class='t-tags'>schauburg, cinema, ov sneak</td></tr>
+<tr><td class='t-title'>Marsupilami</td><td>2025</td><td class='t-rating'>3.5</td><td class='t-like'>–</td><td>2026-07-13</td><td>2026-08-20</td><td class='t-gap'><span class='gap gap-ahead'>+38</span></td><td class='t-tags'>schauburg, cinema, sneak, german dub</td></tr>
+<tr><td class='t-title'>Toy Story 5</td><td>2026</td><td class='t-rating'>5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-07-08</td><td>2026-07-23</td><td class='t-gap'><span class='gap gap-ahead'>+15</span></td><td class='t-tags'>schauburg, cinema, ov sneak, topstats, top2026</td></tr>
+<tr><td class='t-title'>Love In Separate Beds</td><td>2025</td><td class='t-rating'>3.5</td><td class='t-like'>–</td><td>2026-07-06</td><td>2026-07-30</td><td class='t-gap'><span class='gap gap-ahead'>+24</span></td><td class='t-tags'>schauburg, cinema, sneak</td></tr>
+<tr><td class='t-title'>Virginia Woolf's Night &amp; Day</td><td>2026</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-07-01</td><td>2026-07-09</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>schauburg, cinema, ov sneak</td></tr>
+<tr><td class='t-title'>The Money Maker</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-06-29</td><td>2026-07-30</td><td class='t-gap'><span class='gap gap-ahead'>+31</span></td><td class='t-tags'>schauburg, cinema, sneak, german dub</td></tr>
+<tr><td class='t-title'>Dreams</td><td>2025</td><td class='t-rating'>1</td><td class='t-like'>–</td><td>2026-06-24</td><td>2026-07-23</td><td class='t-gap'><span class='gap gap-ahead'>+29</span></td><td class='t-tags'>schauburg, cinema, ov sneak</td></tr>
+<tr><td class='t-title'>Spices and Lies</td><td>2025</td><td class='t-rating'>2</td><td class='t-like'>–</td><td>2026-06-22</td><td>2026-06-25</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, cinema, sneak</td></tr>
+<tr><td class='t-title'>Savage House</td><td>2026</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-06-17</td><td>2026-06-18</td><td class='t-gap'><span class='gap gap-ahead'>+1</span></td><td class='t-tags'>ov sneak, cinema26, schauburg</td></tr>
+<tr><td class='t-title'>Good Vibes Only</td><td>2026</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-06-15</td><td>2026-07-23</td><td class='t-gap'><span class='gap gap-ahead'>+38</span></td><td class='t-tags'>schauburg, sneak, cinema26</td></tr>
+<tr><td class='t-title'>Tuner</td><td>2025</td><td class='t-rating'>3</td><td class='t-like'><span class='like'>♥</span></td><td>2026-05-27</td><td>–</td><td class='t-gap'><span class='gap-grey'>n/a</span></td><td class='t-tags'>schauburg, cinema, ov sneak</td></tr>
+<tr><td class='t-title'>The Love That Remains</td><td>2025</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-05-25</td><td>2026-06-18</td><td class='t-gap'><span class='gap gap-ahead'>+24</span></td><td class='t-tags'>schauburg, cinema, sneak</td></tr>
+<tr><td class='t-title'>In the Grey</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-05-20</td><td>2026-05-21</td><td class='t-gap'><span class='gap gap-ahead'>+1</span></td><td class='t-tags'>schauburg, ov sneak, cinema</td></tr>
+<tr><td class='t-title'>A Brief Affair</td><td>2025</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-05-18</td><td>2026-07-02</td><td class='t-gap'><span class='gap gap-ahead'>+45</span></td><td class='t-tags'>schauburg, sneak, cinema</td></tr>
+<tr><td class='t-title'>The North</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-05-13</td><td>2026-05-21</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>schauburg, ov sneak, cinema26</td></tr>
+<tr><td class='t-title'>LOL 2.0: Anne’s Golden Hour</td><td>2026</td><td class='t-rating'>3.5</td><td class='t-like'>–</td><td>2026-05-11</td><td>2026-06-18</td><td class='t-gap'><span class='gap gap-ahead'>+38</span></td><td class='t-tags'>schauburg, sneak, cinema</td></tr>
+<tr><td class='t-title'>Heel</td><td>2025</td><td class='t-rating'>3.5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-05-06</td><td>–</td><td class='t-gap'><span class='gap-grey'>n/a</span></td><td class='t-tags'>schauburg, ov sneak, cinema</td></tr>
+<tr><td class='t-title'>Guru</td><td>2025</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-05-04</td><td>–</td><td class='t-gap'><span class='gap-grey'>n/a</span></td><td class='t-tags'>schauburg, sneak, cinema</td></tr>
+<tr><td class='t-title'>The Devil Wears Prada 2</td><td>2026</td><td class='t-rating'>3.5</td><td class='t-like'>–</td><td>2026-04-29</td><td>2026-04-30</td><td class='t-gap'><span class='gap gap-ahead'>+1</span></td><td class='t-tags'>schauburg, ov sneak, cinema</td></tr>
+<tr><td class='t-title'>The Frog and the Water</td><td>2025</td><td class='t-rating'>3.5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-04-27</td><td>2026-04-30</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, sneak, cinema</td></tr>
+<tr><td class='t-title'>I Swear</td><td>2025</td><td class='t-rating'>5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-04-22</td><td>2026-05-28</td><td class='t-gap'><span class='gap gap-ahead'>+36</span></td><td class='t-tags'>schauburg, ov sneak, cinema</td></tr>
+<tr><td class='t-title'>Rosebush Pruning</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-04-20</td><td>2026-04-23</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, cinema, sneak</td></tr>
+<tr><td class='t-title'>Nuremberg</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-04-15</td><td>2026-05-07</td><td class='t-gap'><span class='gap gap-ahead'>+22</span></td><td class='t-tags'>schauburg, ov sneak, cinema, ov</td></tr>
+<tr><td class='t-title'>A Private Life</td><td>2025</td><td class='t-rating'>2.5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-04-13</td><td>2026-04-16</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, sneak, cinema</td></tr>
+<tr><td class='t-title'>Normal</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-04-08</td><td>–</td><td class='t-gap'><span class='gap-grey'>n/a</span></td><td class='t-tags'>schauburg, ov sneak, cinema, top2026</td></tr>
+<tr><td class='t-title'>Rose</td><td>2026</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-04-06</td><td>2026-04-30</td><td class='t-gap'><span class='gap gap-ahead'>+24</span></td><td class='t-tags'>schauburg, sneak, cinema</td></tr>
+<tr><td class='t-title'>Palestine 36</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-04-01</td><td>2026-05-14</td><td class='t-gap'><span class='gap gap-ahead'>+43</span></td><td class='t-tags'>schauburg, ov sneak, cinema</td></tr>
+<tr><td class='t-title'>Second Victims</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'>–</td><td>2026-03-30</td><td>2026-05-07</td><td class='t-gap'><span class='gap gap-ahead'>+38</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>How to Make a Killing</td><td>2026</td><td class='t-rating'>4</td><td class='t-like'>–</td><td>2026-03-25</td><td>2026-04-09</td><td class='t-gap'><span class='gap gap-ahead'>+15</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Blue Moon</td><td>2025</td><td class='t-rating'>5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-03-23</td><td>2026-03-26</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>American Sweatshop</td><td>2025</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-03-18</td><td>2026-04-30</td><td class='t-gap'><span class='gap gap-ahead'>+43</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>DJ Ahmet</td><td>2025</td><td class='t-rating'>3</td><td class='t-like'><span class='like'>♥</span></td><td>2026-03-16</td><td>2026-03-19</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Good Luck, Have Fun, Don't Die</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-03-11</td><td>2026-03-12</td><td class='t-gap'><span class='gap gap-ahead'>+1</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Nouvelle Vague</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-03-09</td><td>2026-03-12</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>The History of Sound</td><td>2025</td><td class='t-rating'>5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-03-04</td><td>2026-04-09</td><td class='t-gap'><span class='gap gap-ahead'>+36</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Mr. Putifar's Wacky Plan</td><td>2023</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-03-02</td><td>2026-03-05</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Pillion</td><td>2025</td><td class='t-rating'>5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-02-25</td><td>2026-03-26</td><td class='t-gap'><span class='gap gap-ahead'>+29</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Yellow Letters</td><td>2026</td><td class='t-rating'>5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-02-23</td><td>2026-03-05</td><td class='t-gap'><span class='gap gap-ahead'>+10</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Marty Supreme</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-02-18</td><td>2026-02-26</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Hear Me: Our Summer</td><td>2024</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-02-16</td><td>2026-04-09</td><td class='t-gap'><span class='gap gap-ahead'>+52</span></td><td class='t-tags'>best of cinema, sneak</td></tr>
+<tr><td class='t-title'>Dead of Winter</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-02-11</td><td>2026-02-19</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Send Help</td><td>2026</td><td class='t-rating'>5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-01-28</td><td>2026-01-29</td><td class='t-gap'><span class='gap gap-ahead'>+1</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>No Other Choice</td><td>2025</td><td class='t-rating'>5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-01-26</td><td>2026-02-05</td><td class='t-gap'><span class='gap gap-ahead'>+10</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Silent Friend</td><td>2025</td><td class='t-rating'>5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-01-14</td><td>–</td><td class='t-gap'><span class='gap-grey'>n/a</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Cycle of Time</td><td>2025</td><td class='t-rating'>4</td><td class='t-like'><span class='like'>♥</span></td><td>2026-01-12</td><td>2026-01-22</td><td class='t-gap'><span class='gap gap-ahead'>+10</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Dust Bunny</td><td>2025</td><td class='t-rating'>5</td><td class='t-like'><span class='like'>♥</span></td><td>2026-01-07</td><td>2026-02-19</td><td class='t-gap'><span class='gap gap-ahead'>+43</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Easy Girl</td><td>2025</td><td class='t-rating'>3</td><td class='t-like'>–</td><td>2026-01-05</td><td>2026-01-15</td><td class='t-gap'><span class='gap gap-ahead'>+10</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>The Last Viking</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-12-22</td><td>2025-12-25</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Lesbian Space Princess</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-12-17</td><td>2026-01-22</td><td class='t-gap'><span class='gap gap-ahead'>+36</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>The Stranger</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-12-15</td><td>2026-01-01</td><td class='t-gap'><span class='gap gap-ahead'>+17</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Song Sung Blue</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-12-10</td><td>2026-01-08</td><td class='t-gap'><span class='gap gap-ahead'>+29</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Bon Voyage, Marie</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-12-08</td><td>2026-01-01</td><td class='t-gap'><span class='gap gap-ahead'>+24</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>The Little Sister</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-12-01</td><td>2025-12-25</td><td class='t-gap'><span class='gap gap-ahead'>+24</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Anemone</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-11-19</td><td>2025-11-27</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Berlin Hero</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-11-17</td><td>2025-12-11</td><td class='t-gap'><span class='gap gap-ahead'>+24</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>HIM</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-11-12</td><td>2025-11-13</td><td class='t-gap'><span class='gap gap-ahead'>+1</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Die My Love</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-11-10</td><td>–</td><td class='t-gap'><span class='gap-grey'>n/a</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Roofman</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-11-05</td><td>2025-11-27</td><td class='t-gap'><span class='gap gap-ahead'>+22</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>No One Will Know</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-11-03</td><td>2025-11-06</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Bugonia</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-10-27</td><td>2025-10-30</td><td class='t-gap'><span class='gap gap-ahead'>+3</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Eddington</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-10-22</td><td>2025-11-20</td><td class='t-gap'><span class='gap gap-ahead'>+29</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Anniversary</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-10-20</td><td>2025-11-06</td><td class='t-gap'><span class='gap gap-ahead'>+17</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Reading Lolita in Tehran</td><td>2024</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-10-15</td><td>2025-11-20</td><td class='t-gap'><span class='gap gap-ahead'>+36</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>How to Make a Killing</td><td>2024</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-10-13</td><td>2025-11-06</td><td class='t-gap'><span class='gap gap-ahead'>+24</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>OZI: Voice of the Forest</td><td>2023</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-10-08</td><td>2026-04-16</td><td class='t-gap'><span class='gap gap-ahead'>+190</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Present Perfect</td><td>2024</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-10-06</td><td>2025-11-13</td><td class='t-gap'><span class='gap gap-ahead'>+38</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>The Mastermind</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-10-01</td><td>2025-10-16</td><td class='t-gap'><span class='gap gap-ahead'>+15</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Zweigstelle</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-09-29</td><td>2025-10-09</td><td class='t-gap'><span class='gap gap-ahead'>+10</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>One Battle After Another</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'><span class='like'>♥</span></td><td>2025-09-24</td><td>2025-09-25</td><td class='t-gap'><span class='gap gap-ahead'>+1</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Bubbles</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-09-22</td><td>2025-10-23</td><td class='t-gap'><span class='gap gap-ahead'>+31</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>The Toxic Avenger</td><td>2023</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-09-17</td><td>2025-09-25</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Dracula</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-09-15</td><td>2025-10-30</td><td class='t-gap'><span class='gap gap-ahead'>+45</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Miroirs No. 3</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-09-01</td><td>2025-09-18</td><td class='t-gap'><span class='gap gap-ahead'>+17</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>The Roses</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-08-27</td><td>2025-08-28</td><td class='t-gap'><span class='gap gap-ahead'>+1</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Jane Austen Wrecked My Life</td><td>2024</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-08-25</td><td>2025-10-16</td><td class='t-gap'><span class='gap gap-ahead'>+52</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Happy Holidays</td><td>2024</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-08-20</td><td>–</td><td class='t-gap'><span class='gap-grey'>n/a</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>When Fall Is Coming</td><td>2024</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-08-18</td><td>2025-08-28</td><td class='t-gap'><span class='gap gap-ahead'>+10</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Nobody 2</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-08-13</td><td>2025-08-21</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Kill the Jockey</td><td>2024</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-08-11</td><td>2025-09-18</td><td class='t-gap'><span class='gap gap-ahead'>+38</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Weapons</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-08-06</td><td>2025-08-07</td><td class='t-gap'><span class='gap gap-ahead'>+1</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Bump</td><td>2022</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-08-04</td><td>–</td><td class='t-gap'><span class='gap-grey'>n/a</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Holy Meat</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-07-30</td><td>–</td><td class='t-gap'><span class='gap-grey'>n/a</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Colours of Time</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-07-28</td><td>2025-08-14</td><td class='t-gap'><span class='gap gap-ahead'>+17</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Electric Child</td><td>2024</td><td class='t-rating'>0.5</td><td class='t-like'>–</td><td>2025-07-23</td><td>2025-08-21</td><td class='t-gap'><span class='gap gap-ahead'>+29</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Sirāt</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-07-21</td><td>2025-08-14</td><td class='t-gap'><span class='gap gap-ahead'>+24</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Memoir of a Snail</td><td>2024</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-07-16</td><td>2025-07-24</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Better Days</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-07-14</td><td>2025-07-31</td><td class='t-gap'><span class='gap gap-ahead'>+17</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>The Life of Chuck</td><td>2024</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-07-09</td><td>2025-07-24</td><td class='t-gap'><span class='gap gap-ahead'>+15</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Oxana</td><td>2024</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-07-07</td><td>2025-07-24</td><td class='t-gap'><span class='gap gap-ahead'>+17</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>The Ballad of Wallis Island</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-07-02</td><td>2025-07-10</td><td class='t-gap'><span class='gap gap-ahead'>+8</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>#BlackSheep</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-06-30</td><td>2025-07-17</td><td class='t-gap'><span class='gap gap-ahead'>+17</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Mr. K</td><td>2024</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-06-25</td><td>–</td><td class='t-gap'><span class='gap-grey'>n/a</span></td><td class='t-tags'>schauburg, ov sneak</td></tr>
+<tr><td class='t-title'>Rave On</td><td>2025</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-06-23</td><td>2025-07-31</td><td class='t-gap'><span class='gap gap-ahead'>+38</span></td><td class='t-tags'>schauburg, sneak</td></tr>
+<tr><td class='t-title'>Four Mothers</td><td>2024</td><td class='t-rating'>–</td><td class='t-like'>–</td><td>2025-06-11</td><td>2025-07-10</td><td class='t-gap'><span class='gap gap-ahead'>+29</span></td><td class='t-tags'>schauburg, ov sneak</td></tr></tbody>
+</table></div>
+
+<footer>Generated by <code>python -m letterboxd site</code> on 2026-12-30.
+  Data: Letterboxd diary export, TMDB premiere dates.
+  <br>All titles are © their respective copyright holders.</footer>
+
+</div>
+</body>
+</html>
